@@ -1,10 +1,13 @@
-﻿using System.Security.Cryptography;
-using System.Text.Json;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Cryptography;
+using System.Text.Json;
+using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Enums;
 
 namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
 {
     [Area(nameof(Admin))]
+    [Authorize(Roles = nameof(Roles.Admin) + ", " + nameof(Roles.LoggedUser))]
     public class Blackjack : Controller
     {
         private const string BlackjackGameSessionKey = "BlackjackGame";

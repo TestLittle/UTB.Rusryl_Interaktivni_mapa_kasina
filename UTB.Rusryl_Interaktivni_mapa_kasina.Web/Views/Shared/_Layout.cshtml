@@ -22,21 +22,25 @@
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="Admin" asp-controller="Location" asp-action="PinManagement">Pin management</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="Admin" asp-controller="Comment" asp-action="CommentManagement">Comment management</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="Admin" asp-controller="LocationKind" asp-action="LocationKindManagement">Location kind management</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="Admin" asp-controller="Card" asp-action="CardManagement">Card management</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="Admin" asp-controller="Game" asp-action="GameManagement">Game management</a>
-                        </li>
+                        @if(User.Identity.IsAuthenticated == true && (User.IsInRole(nameof(Roles.Admin))))
+                            {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="Location" asp-action="PinManagement">Pin management</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="Comment" asp-action="CommentManagement">Comment management</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="LocationKind" asp-action="LocationKindManagement">Location kind management</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="Card" asp-action="CardManagement">Card management</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="Game" asp-action="GameManagement">Game management</a>
+                            </li>
+                            }
+                        
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="Admin" asp-controller="Poker" asp-action="Index">Poker</a>
                         </li>
