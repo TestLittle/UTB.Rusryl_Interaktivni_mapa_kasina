@@ -1,0 +1,72 @@
+﻿using Microsoft.AspNetCore.Identity;
+using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces;
+using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces.Managers;
+using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Enums;
+using UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Identity;
+
+namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Managers
+{
+    public class AccountIdentityManager : IAccountManager<int>
+    {
+
+        UserManager<User> userManager;
+        SignInManager<User> signInManager;
+        public AccountIdentityManager(UserManager<User> userManager, SignInManager<User> signInManager)
+        {
+            this.userManager = userManager;
+            this.signInManager = signInManager;
+        }
+
+        public async Task<string[]> Create(IUser<int> userIn, string password, params Roles[] roles)
+        {
+            User user = new User()
+            {
+                UserName = userIn.UserName,
+                FirstName = userIn.FirstName,
+                LastName = userIn.LastName,
+                Email = userIn.Email,
+                Address = userIn.Address,
+                City = userIn.City,
+                ZipCode = userIn.ZipCode,
+                Balance = 0.0
+            };
+            string[] errors = null;
+
+            var result = await userManager.CreateAsync(user, password);
+            if (result.Succeeded)
+            {
+                foreach(var role in roles)
+                {
+                    var resultRole = await userManager.AddToRoleAsync(user, role.ToString());
+                    if(resultRole.Succeeded == false)
+                    {
+                        for(int i = 0; i < result.Errors.Count(); i++)
+                        {
+                            result.Errors.Append(result.Errors.ElementAt(i));
+                        }
+                    }
+                }
+            }
+
+            if(result.Errors != null && result.Errors.Count() > 0)
+            {
+                errors = new string[result.Errors.Count()];
+                for(int i = 0; i < result.Errors.Count(); i++)
+                {
+                    errors[i] = result.Errors.ElementAt(i).Description;
+                }
+            }
+            return errors;
+        }
+        public async Task<bool> Login(string username, string password)
+        {
+            var result = await signInManager.PasswordSignInAsync(username, password, true, true);
+            return result.Succeeded;
+        }
+
+        public Task Logout()
+        {
+            return signInManager.SignOutAsync();
+        }
+    }
+}
