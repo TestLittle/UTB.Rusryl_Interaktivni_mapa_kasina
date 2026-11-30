@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction;
+﻿using UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Application.Records;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Application.ViewModels;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces;
@@ -23,7 +20,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Implementation
         {
             IUser<TKey> user = new UserRecord<TKey>
             {
-                Username = vm.Username,
+                UserName = vm.UserName,
                 FirstName = vm.FirstName,
                 LastName = vm.LastName,
                 Email = vm.Email,
@@ -40,7 +37,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Implementation
 
         public async Task<bool> Login(LoginViewModel vm)
         {
-            return await _accountManager.Login(vm.Username, vm.Password);
+            return await _accountManager.Login(vm.UserName, vm.Password);
         }
 
         public Task Logout()

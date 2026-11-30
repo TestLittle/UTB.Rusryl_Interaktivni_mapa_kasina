@@ -28,6 +28,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Managers
                 Address = userIn.Address,
                 City = userIn.City,
                 ZipCode = userIn.ZipCode,
+                Country = userIn.Country,
                 Balance = 0.0
             };
             string[] errors = null;

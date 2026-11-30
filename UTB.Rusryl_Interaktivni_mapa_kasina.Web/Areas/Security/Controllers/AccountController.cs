@@ -34,7 +34,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Security.Controllers
                 {
                     LoginViewModel loginVM = new LoginViewModel()
                     {
-                        Username = registrationVM.Username,
+                        UserName = registrationVM.UserName,
                         Password = registrationVM.Password
                     };
 
@@ -69,8 +69,8 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Security.Controllers
                 if (isLogged)
                 {
                     return RedirectToAction(nameof(HomeController.Index), nameof(HomeController).Replace(nameof(Controller), String.Empty), new { area = String.Empty });
-                    loginVM.LoginFailed = true;
                 }
+                loginVM.LoginFailed = true;
             }
             return View(loginVM);
         }

@@ -12,7 +12,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.ViewModels
         public string? Country { get; set; }
  
         [Required]
-        public string? Username { get; set; }
+        public string? UserName { get; set; }
 
         [Required]
         [EmailAddress]

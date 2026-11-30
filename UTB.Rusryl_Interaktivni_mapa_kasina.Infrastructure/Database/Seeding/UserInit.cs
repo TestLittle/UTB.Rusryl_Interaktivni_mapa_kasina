@@ -16,7 +16,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Database.Seeding
                 Email = "admin@admin.cz",
                 NormalizedEmail = "ADMIN@ADMIN.CZ",
                 EmailConfirmed = true,
-                PasswordHash = "AQAAAAEAACcQAAAAEM9O98Suoh2o2JOK1ZOJScgOfQ21odn/k6EYUpGWnrbevCaBFFXrNL7JZxHNczhh/w==",
+                PasswordHash = "AQAAAAIAAYagAAAAEJeP2JLFGJpMSDdPgKSzfrVW4r3k3D2NPPQgC4WAVdzK0GHV6/deiCpzHS2hul7aHQ==",
                 SecurityStamp = "SEJEPXC646ZBNCDYSM3H5FRK5RWP2TN6",
                 ConcurrencyStamp = "b09a83ae-cfd3-4ee7-97e6-fbcf0b0fe78c",
                 PhoneNumber = null,
