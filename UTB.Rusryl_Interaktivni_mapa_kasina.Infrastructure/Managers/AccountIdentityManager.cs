@@ -59,6 +59,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Managers
             }
             return errors;
         }
+
         public async Task<bool> Login(string username, string password)
         {
             var result = await signInManager.PasswordSignInAsync(username, password, true, true);

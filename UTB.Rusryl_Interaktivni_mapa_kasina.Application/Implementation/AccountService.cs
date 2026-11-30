@@ -27,8 +27,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Implementation
                 Address = vm.Address,
                 City = vm.City,
                 ZipCode = vm.ZipCode,
-                Country = vm.Country,
-                Balance = 0.0
+                Country = vm.Country
             };
 
             var errors = await _accountManager.Create(user, vm.Password, roles);
