@@ -57,6 +57,8 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Database
             UserRoleInit userRoleInit = new UserRoleInit();
             List<IdentityUserRole<int>> adminUserRoles = userRoleInit.GetRolesForAdmin();
             modelBuilder.Entity<IdentityUserRole<int>>().HasData(adminUserRoles);
+
+            modelBuilder.Entity<Comment>().HasOne<User>(e => e.User as User);
         }
     }
 }

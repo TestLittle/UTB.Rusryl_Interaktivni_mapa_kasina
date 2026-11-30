@@ -29,7 +29,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Database.Seeding
                 Id = 3,
                 Content = "Výběr obrovský, zboží domácí, zelenina čerstvá. Prostě super místo pro nákup.",
                 LocationId = 5,
-                UserId = 3
+                UserId = 1
             });
 
             return comments;

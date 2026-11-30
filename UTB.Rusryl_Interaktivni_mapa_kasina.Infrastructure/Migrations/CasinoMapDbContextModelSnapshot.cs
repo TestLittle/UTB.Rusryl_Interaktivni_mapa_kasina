@@ -256,6 +256,8 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Migrations
 
                     b.HasIndex("LocationId");
 
+                    b.HasIndex("UserId");
+
                     b.ToTable("Comment");
 
                     b.HasData(
@@ -281,7 +283,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Migrations
                             Content = "Výběr obrovský, zboží domácí, zelenina čerstvá. Prostě super místo pro nákup.",
                             DateAndTime = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             LocationId = 5,
-                            UserId = 3
+                            UserId = 1
                         });
                 });
 
@@ -709,7 +711,15 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Identity.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Location");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Location", b =>
