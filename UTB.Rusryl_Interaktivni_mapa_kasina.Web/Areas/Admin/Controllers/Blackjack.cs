@@ -33,15 +33,19 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
             {
                 var card = game.RemainingCards[0];
                 game.RemainingCards.RemoveAt(0);
+                game.PlayerCards.Add(card);
 
-                if (BlackjackTableViewModel.GetHandValue(game.PlayerCards.Append(card)) <= 21)
+                if (game.PlayerScore > 21)
                 {
-                    game.PlayerCards.Add(card);
-                    game.StatusMessage = $"Byla rozdána karta {card.Value} {card.Suit}.";
+                    game.IsPlayerTurn = false;
+                    game.IsGameOver = true;
+                    RevealDealerCards(game);
+                    game.RoundResult = "Hráč překročil 21 a prohrál. Vyhrál dealer.";
+                    game.StatusMessage = $"Byla rozdána karta {card.Value} {card.Suit}. Hráč má {game.PlayerScore} bodů.";
                 }
                 else
                 {
-                    game.StatusMessage = $"Karta {card.Value} {card.Suit} by překročila 21, proto nebyla hráči přidána.";
+                    game.StatusMessage = $"Byla rozdána karta {card.Value} {card.Suit}. Hráč má {game.PlayerScore} bodů.";
                 }
             }
             else if (game.RemainingCards.Count == 0)
@@ -61,10 +65,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
             if (game.IsPlayerTurn && !game.IsGameOver)
             {
                 game.IsPlayerTurn = false;
-                foreach (var card in game.DealerCards)
-                {
-                    card.IsFaceUp = true;
-                }
+                RevealDealerCards(game);
 
                 while (BlackjackTableViewModel.GetHandValue(game.DealerCards) < 17 && game.RemainingCards.Count > 0)
                 {
@@ -74,11 +75,13 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
 
                 var playerScore = game.PlayerScore;
                 var dealerScore = BlackjackTableViewModel.GetHandValue(game.DealerCards);
-                game.RoundResult = dealerScore > 21 || playerScore > dealerScore
-                    ? "Vyhrál hráč!"
-                    : playerScore == dealerScore
-                        ? "Remíza."
-                        : "Vyhrál dealer.";
+                game.RoundResult = dealerScore > 21
+                    ? "Dealer překročil 21 a prohrál. Vyhrál hráč!"
+                    : playerScore > dealerScore
+                        ? "Hráč je blíže 21. Vyhrál hráč!"
+                        : playerScore == dealerScore
+                            ? "Oba jsou stejně blízko 21. Remíza."
+                            : "Dealer je blíže 21. Vyhrál dealer.";
                 game.IsGameOver = true;
                 game.StatusMessage = $"Hráč: {playerScore} bodů. Dealer: {dealerScore} bodů.";
             }
@@ -104,6 +107,14 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
         private void SaveGame(BlackjackTableViewModel game)
         {
             HttpContext.Session.SetString(BlackjackGameSessionKey, JsonSerializer.Serialize(game));
+        }
+
+        private static void RevealDealerCards(BlackjackTableViewModel game)
+        {
+            foreach (var card in game.DealerCards)
+            {
+                card.IsFaceUp = true;
+            }
         }
 
         private static BlackjackTableViewModel CreateNewGame()
