@@ -15,6 +15,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
         public IActionResult Index()
         {
             var game = LoadGame() ?? new RouletteTableViewModel();
+            ViewData["SpinAnimation"] = TempData["RouletteSpin"] is true;
             return View("RouletteManager", game);
         }
 
@@ -76,6 +77,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
             game.Bets.Clear();
 
             SaveGame(game);
+            TempData["RouletteSpin"] = true;
             return RedirectToAction(nameof(Index));
         }
 

@@ -113,6 +113,35 @@
         border-radius: 8px;
     }
 
+    .opponents-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        max-width: 760px;
+    }
+
+    .opponent-seat {
+        min-width: 150px;
+        padding: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.14);
+        text-align: center;
+    }
+
+    .opponent-seat.winner {
+        border: 2px solid #ffd54f;
+        box-shadow: 0 0 16px rgba(255, 213, 79, 0.55);
+    }
+
+    .opponent-cards { display: flex; justify-content: center; gap: 6px; }
+    .opponent-cards .playing-card { width: 64px; height: 94px; padding: 5px; flex: 0 0 64px; box-sizing: border-box; overflow: hidden; }
+    .opponent-cards .card-corner { font-size: 0.8rem; white-space: nowrap; }
+    .opponent-cards .card-center { font-size: 1.25rem; }
+    .opponent-combination { color: #ffe082; font-weight: 600; margin-top: 8px; }
+    .showdown-result { max-width: 800px; margin: 0 auto 20px; }
+
     @@media (max-width: 576px) {
         .poker-table {
             border-width: 8px;
@@ -142,6 +171,20 @@
         .card-center {
             font-size: 1.5rem;
         }
+
+        .opponent-cards .playing-card {
+            width: 54px;
+            height: 78px;
+            flex-basis: 54px;
+        }
+
+        .opponent-cards .card-corner {
+            font-size: 0.65rem;
+        }
+
+        .opponent-cards .card-center {
+            font-size: 1rem;
+        }
     }
 </style>
 
@@ -149,7 +192,7 @@
 <p class="text-center text-muted">Hráč má dvě vlastní karty. Dealer postupně rozdává až pět společných karet na stůl.</p>
 <p class="text-center"><strong>Kolo: @Model.RoundName</strong></p>
 
-<div class="poker-table">
+<div class="poker-table @(Model.ShowdownComplete ? "showdown-complete" : string.Empty)">
     <div class="board-section">
         <div class="section-label">Společné karty (rozdává dealer)</div>
         <div class="cards-row">
@@ -179,8 +222,38 @@
         </div>
     </div>
 
+    <div class="opponents-row" aria-label="Ostatní hráči u stolu">
+        @foreach (var opponent in Model.Opponents)
+        {
+            <div class="opponent-seat @(opponent.IsWinner ? "winner" : string.Empty)">
+                <div class="section-label">@opponent.Name</div>
+                <div class="opponent-cards">
+                    @foreach (var card in opponent.Cards)
+                    {
+                        if (card.IsFaceUp)
+                        {
+                            <div class="playing-card @GetSuitColorClass(card.Suit)" role="img" aria-label="@card.Value @card.Suit">
+                                <div class="card-corner">@card.Value<br />@GetSuitSymbol(card.Suit)</div>
+                                <div class="card-center">@GetSuitSymbol(card.Suit)</div>
+                                <div class="card-corner bottom">@card.Value<br />@GetSuitSymbol(card.Suit)</div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="playing-card card-back" role="img" aria-label="Skrytá karta soupeře"></div>
+                        }
+                    }
+                </div>
+                @if (Model.ShowdownComplete)
+                {
+                    <div class="opponent-combination">@opponent.HandName @(opponent.IsWinner ? "— vítěz" : string.Empty)</div>
+                }
+            </div>
+        }
+    </div>
+
     <div class="board-section">
-        <div class="section-label">Tvoje karty (2)</div>
+        <div class="section-label">Tvoje karty (2)@(Model.ShowdownComplete ? $" — {Model.PlayerHandName}" : string.Empty)</div>
         <div class="cards-row">
             @if (Model.PlayerCards != null)
             {
@@ -204,16 +277,30 @@
     </div>
 </div>
 
+@if (Model.ShowdownComplete || Model.IsFolded)
+{
+    <div class="alert @(Model.IsPlayerWinner ? "alert-success" : "alert-info") text-center showdown-result" role="status">
+        <h2 class="h4 mb-1">@Model.ResultMessage</h2>
+        @if (Model.ShowdownComplete)
+        {
+            <div>Vaše kombinace: <strong>@Model.PlayerHandName</strong>.</div>
+        }
+    </div>
+}
+
 <div class="d-flex justify-content-center gap-2 mb-4">
     @if (Model.CanContinue)
     {
         <form asp-area="Admin" asp-controller="Poker" asp-action="Continue" method="post">
             <button type="submit" class="btn btn-primary">@Model.NextActionText</button>
         </form>
+        <form asp-area="Admin" asp-controller="Poker" asp-action="Fold" method="post">
+            <button type="submit" class="btn btn-danger">Fold</button>
+        </form>
     }
-    else
+    else if (!Model.IsFolded)
     {
-        <span class="align-self-center fw-bold">Všechny společné karty jsou odkryté.</span>
+        <span class="align-self-center fw-bold">Showdown dokončen.</span>
     }
     <form asp-area="Admin" asp-controller="Poker" asp-action="NewGame" method="post">
         <button type="submit" class="btn btn-secondary">Nová hra</button>
