@@ -1,7 +1,4 @@
-﻿@*
-    @page "{id:int}"
-*@
-@using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities
+﻿@using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities
 @model Location
 
 @{
@@ -10,33 +7,41 @@
 <h1>@ViewData["Title"]</h1>
 
 <form asp-action="Edit" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
     <div class="mb-3">
         <label class="form-label" asp-for="Name"></label>
         <input class="form-control" asp-for="Name">
+        <span asp-validation-for="Name" class="text-danger"></span>
     </div>
     <div class="mb-3">
         <label class="form-label" asp-for="Address"></label>
         <input class="form-control" asp-for="Address">
+        <span asp-validation-for="Address" class="text-danger"></span>
     </div>
     <div class="mb-3">
         <label class="form-label" asp-for="ImageSrc"></label>
         <input class="form-control" asp-for="ImageSrc">
+        <span asp-validation-for="ImageSrc" class="text-danger"></span>
     </div>
     <div class="mb-3">
         <label class="form-label" asp-for="Longitude"></label>
         <input class="form-control" asp-for="Longitude">
+        <span asp-validation-for="Longitude" class="text-danger"></span>
     </div>
     <div class="mb-3">
         <label class="form-label" asp-for="Latitude"></label>
         <input class="form-control" asp-for="Latitude">
+        <span asp-validation-for="Latitude" class="text-danger"></span>
     </div>
     <div class="mb-3">
         <label class="form-label" asp-for="LocationTypeId"></label>
         <input class="form-control" asp-for="LocationTypeId">
+        <span asp-validation-for="LocationTypeId" class="text-danger"></span>
     </div>
     <div class="mb-3">
         <label class="form-label" asp-for="LocationKindId"></label>
         <input class="form-control" asp-for="LocationKindId">
+        <span asp-validation-for="LocationKindId" class="text-danger"></span>
     </div>
     <button type="submit" class="btn btn-primary">Edit</button>
     <a asp-action="PinManagement" class="btn btn-danger">Cancel</a>

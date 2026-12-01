@@ -17,6 +17,11 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Implementation
             return _cardRepository.GetAll().ToList();
         }
 
+        public Card? SelectById(int id)
+        {
+            return _cardRepository.GetById(id);
+        }
+
         public void Create(Card card)
         {
             _cardRepository.Add(card);

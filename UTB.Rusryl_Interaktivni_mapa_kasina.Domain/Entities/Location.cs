@@ -21,11 +21,11 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities
 
         [ForeignKey(nameof(LocationType))]
         public int LocationTypeId { get; set; }
-        public LocationType LocationType { get; set; }
+        public LocationType? LocationType { get; set; }
 
         [ForeignKey(nameof(LocationKind))]
         public int LocationKindId { get; set; }
-        public LocationKind LocationKind { get; set; }
-        public IList<Comment> Comments { get; set; }
+        public LocationKind? LocationKind { get; set; }
+        public IList<Comment>? Comments { get; set; }
     }
 }
