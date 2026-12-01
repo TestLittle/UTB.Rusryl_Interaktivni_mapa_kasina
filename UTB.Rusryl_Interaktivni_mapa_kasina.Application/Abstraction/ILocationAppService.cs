@@ -5,8 +5,9 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction
     public interface ILocationAppService
     {
         IList<Location> SelectAll();
+        Location? SelectById(int id);
         void Create(Location location);
-        void Edit(int id);
+        void Edit(Location location);
         bool Delete(int id);
     }
 }

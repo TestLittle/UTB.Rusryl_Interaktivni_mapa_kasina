@@ -58,16 +58,27 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
         }
 
         [HttpGet]
-        public IActionResult Edit()
+        public IActionResult Edit(int id)
         {
-            return View();
+            Location? location = _locationAppService.SelectById(id);
+            return location == null ? NotFound() : View(location);
         }
 
         [ValidateAntiForgeryToken]
         [HttpPost]
-        public IActionResult Edit(int id)
+        public IActionResult Edit(Location location)
         {
-            _locationAppService.Edit(id);
+            if (!ModelState.IsValid)
+            {
+                return View(location);
+            }
+
+            if (_locationAppService.SelectById(location.Id) == null)
+            {
+                return NotFound();
+            }
+
+            _locationAppService.Edit(location);
             return RedirectToAction(nameof(LocationController.PinManagement));
         }
     }

@@ -10,17 +10,22 @@
 <h1>@ViewData["Title"]</h1>
 
 <form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="All" class="text-danger"></div>
     <div class="mb-3">
         <label class="form-label" asp-for="Name"></label>
         <input class="form-control" asp-for="Name">
+        <span asp-validation-for="Name" class="text-danger"></span>
     </div>
     <div class="mb-3">
         <label class="form-label" asp-for="Address"></label>
         <input class="form-control" asp-for="Address">
+        <span asp-validation-for="Address" class="text-danger"></span>
     </div>
     <div class="mb-3">
         <label class="form-label" asp-for="ImageSrc"></label>
         <input class="form-control" asp-for="ImageSrc">
+        <span asp-validation-for="ImageSrc" class="text-danger"></span>
     </div>
     <div class="mb-3">
         <label class="form-label" asp-for="Longitude"></label>
