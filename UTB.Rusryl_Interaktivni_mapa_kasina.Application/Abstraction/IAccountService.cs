@@ -10,5 +10,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction
         Task<string[]> Registration(RegistrationViewModel vm, params Roles[] roles);
         Task<bool> Login(LoginViewModel vm);
         Task Logout();
+
+        Task DeleteAccount();
     }
 }
