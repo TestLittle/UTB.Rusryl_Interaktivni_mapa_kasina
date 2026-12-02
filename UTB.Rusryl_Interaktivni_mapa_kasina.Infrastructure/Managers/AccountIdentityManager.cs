@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
+using System.Security.Claims;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces.Managers;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Enums;
@@ -36,12 +38,12 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Managers
             var result = await userManager.CreateAsync(user, password);
             if (result.Succeeded)
             {
-                foreach(var role in roles)
+                foreach (var role in roles)
                 {
                     var resultRole = await userManager.AddToRoleAsync(user, role.ToString());
-                    if(resultRole.Succeeded == false)
+                    if (resultRole.Succeeded == false)
                     {
-                        for(int i = 0; i < result.Errors.Count(); i++)
+                        for (int i = 0; i < result.Errors.Count(); i++)
                         {
                             result.Errors.Append(result.Errors.ElementAt(i));
                         }
@@ -49,10 +51,10 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Managers
                 }
             }
 
-            if(result.Errors != null && result.Errors.Count() > 0)
+            if (result.Errors != null && result.Errors.Count() > 0)
             {
                 errors = new string[result.Errors.Count()];
-                for(int i = 0; i < result.Errors.Count(); i++)
+                for (int i = 0; i < result.Errors.Count(); i++)
                 {
                     errors[i] = result.Errors.ElementAt(i).Description;
                 }
@@ -69,6 +71,17 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Managers
         public Task Logout()
         {
             return signInManager.SignOutAsync();
+        }
+
+        public async Task<bool> DeleteAccount(string id)
+        {
+            User? user = await userManager.FindByIdAsync(id);
+            if (user == null)
+            {
+                return false;
+            }
+            var result = await userManager.DeleteAsync(user);
+            return result.Succeeded;
         }
     }
 }

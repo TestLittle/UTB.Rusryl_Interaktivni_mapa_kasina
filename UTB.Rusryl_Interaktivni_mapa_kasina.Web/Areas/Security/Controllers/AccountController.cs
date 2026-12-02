@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Application.ViewModels;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Enums;
@@ -30,7 +31,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Security.Controllers
             {
                 string[] errors = await _accountService.Registration(registrationVM, Roles.LoggedUser);
 
-                if(errors == null)
+                if (errors == null)
                 {
                     LoginViewModel loginVM = new LoginViewModel()
                     {
@@ -80,6 +81,37 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Security.Controllers
         {
             await _accountService.Logout();
             return RedirectToAction(nameof(Login));
+        }
+
+        [Authorize]
+        [HttpGet]
+        public IActionResult EditAccInfo()
+        {
+            return View();
+        }
+
+        [Authorize]
+        [ValidateAntiForgeryToken]
+        [HttpPost]
+        public async Task<IActionResult> DeleteAccount()
+        {
+            string? userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (userId == null)
+            {
+                return Unauthorized();
+            }
+
+            bool deleted = await _accountService.DeleteAccount(userId);
+
+            if (deleted)
+            {
+                await _accountService.Logout();
+                return RedirectToAction(nameof(AccountController.Login));
+            }
+            else
+            {
+                return NotFound();
+            }
         }
     }
 }

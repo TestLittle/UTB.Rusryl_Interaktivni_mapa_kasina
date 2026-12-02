@@ -1,9 +1,8 @@
-﻿
-using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces;
+﻿using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces;
 
 namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Records
 {
-    internal class UserRecord<TKey> : IUser<TKey> where TKey : notnull
+    public class UserRecord<TKey> : IUser<TKey> where TKey : notnull
     {
         public TKey Id { get; set; }
         public string? UserName { get; set; }

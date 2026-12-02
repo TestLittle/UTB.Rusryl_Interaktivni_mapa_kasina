@@ -1,0 +1,16 @@
+﻿@{
+    ViewData["Title"] = "Edit Account Information";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form asp-action="DeleteAccount" method="post">
+    <div class="col-1">
+        <label for="deleteAcc">Delete Account</label>
+        <button id="deleteAcc" type="submit" class="btn btn-danger mb-2" onclick="return confirmAccountDelete();">Delete</button>
+    </div>
+</form>
+
+@section Scripts{
+    <script src="~/js/dialogs.js"></script>
+}

@@ -62,9 +62,18 @@
                             else
                             {
                                 <ul class="nav navbar-nav navbar-right">
+                                    <li>
+                                        <p class="nav-link">Balance: @User</p>
+                                    </li>
                                     <li class="nav-item dropdown">
                                         <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Logged as @User.Identity.Name</a>
                                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                            <li>
+                                                <a class="dropdown-item text-dark" asp-area="LoggedUser" asp-controller="Balance" asp-action="AddBalance">Add Balance</a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item text-dark" asp-area="Security" asp-controller="Account" asp-action="EditAccInfo">Edit Account</a>
+                                            </li>
                                             <li>
                                                 <a class="dropdown-item text-dark" asp-area="Security" asp-controller="Account" asp-action="Logout">Log Out</a>
                                             </li>
