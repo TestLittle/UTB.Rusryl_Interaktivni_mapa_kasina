@@ -81,5 +81,41 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Security.Controllers
             await _accountService.Logout();
             return RedirectToAction(nameof(Login));
         }
+
+        [Authorize]
+        [HttpGet]
+        public IActionResult EditAccInfo()
+        {
+            return View();
+        }
+
+        [Authorize]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditInfo()
+        {
+            return RedirectToAction(nameof(AccountController.Login));
+        }
+
+        [Authorize]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteAccount()
+        {
+            string? username = User.Identity?.Name;
+            if (username == null)
+            {
+                return Unauthorized();
+            }
+
+            bool deleted = await _accountService.DeleteAccount(username);
+            if (!deleted)
+            {
+                return NotFound();
+            }
+
+            await _accountService.Logout();
+            return RedirectToAction(nameof(AccountController.Login));
+        }
     }
 }

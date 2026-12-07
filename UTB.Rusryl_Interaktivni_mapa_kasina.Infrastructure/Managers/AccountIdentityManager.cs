@@ -71,9 +71,16 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Managers
             return signInManager.SignOutAsync();
         }
 
-        public Task DeleteAccount(User user)
+        public async Task<bool> DeleteAccount(string username)
         {
-            return userManager.DeleteAsync(user);
+            User? user = await userManager.FindByNameAsync(username);
+            if (user == null)
+            {
+                return false;
+            }
+
+            IdentityResult result = await userManager.DeleteAsync(user);
+            return result.Succeeded;
         }
     }
 }

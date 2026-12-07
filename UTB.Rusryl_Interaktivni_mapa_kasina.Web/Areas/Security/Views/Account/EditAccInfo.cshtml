@@ -1,8 +1,54 @@
-﻿@{
+﻿@using UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Identity
+@model User
+@{
     ViewData["Title"] = "Edit Account Information";
 }
 
 <h1>@ViewData["Title"]</h1>
+
+<form asp-action="EditInfo" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3">
+        <label class="form-label" asp-for="UserName"></label>
+        <input class="form-control" asp-for="UserName">
+        <span asp-validation-for="UserName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" asp-for="Email"></label>
+        <input class="form-control" asp-for="Email">
+    </div>
+    <div class="mb-3">
+        <label class="form-label" asp-for="FirstName"></label>
+        <input class="form-control" asp-for="FirstName">
+        <span asp-validation-for="FirstName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" asp-for="LastName"></label>
+        <input class="form-control" asp-for="LastName">
+        <span asp-validation-for="LastName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" asp-for="Address"></label>
+        <input class="form-control" asp-for="Address">
+        <span asp-validation-for="Address" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" asp-for="City"></label>
+        <input class="form-control" asp-for="City">
+        <span asp-validation-for="City" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" asp-for="ZipCode"></label>
+        <input class="form-control" asp-for="ZipCode">
+        <span asp-validation-for="ZipCode" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" asp-for="Country"></label>
+        <input class="form-control" asp-for="Country">
+        <span asp-validation-for="Country" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-success">Submit</button>
+</form>
 
 <form asp-action="DeleteAccount" method="post">
     <div class="col-1">

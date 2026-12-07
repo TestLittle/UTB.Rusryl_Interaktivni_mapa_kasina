@@ -7,7 +7,6 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces.Manager
         Task<string[]> Create(IUser<TKey> user, string password, params Roles[] roles);
         Task<bool> Login(string username, string password);
         Task Logout();
-
-        Task DeleteAccount(User user);
+        Task<bool> DeleteAccount(string username);
     }
 }

@@ -44,9 +44,9 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Implementation
             return _accountManager.Logout();
         }
 
-        public Task DeleteAccount()
+        public Task<bool> DeleteAccount(string username)
         {
-            return _accountManager.DeleteAccount();
+            return _accountManager.DeleteAccount(username);
         }
     }
 }

@@ -1,6 +1,5 @@
-﻿
-
-using UTB.Rusryl_Interaktivni_mapa_kasina.Application.ViewModels;
+﻿using UTB.Rusryl_Interaktivni_mapa_kasina.Application.ViewModels;
+using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Enums;
 
 namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction
@@ -11,6 +10,6 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction
         Task<bool> Login(LoginViewModel vm);
         Task Logout();
 
-        Task DeleteAccount();
+        Task<bool> DeleteAccount(string username);
     }
 }
