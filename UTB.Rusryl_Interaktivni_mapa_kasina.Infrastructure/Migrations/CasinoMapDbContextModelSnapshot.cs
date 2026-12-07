@@ -358,10 +358,10 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Migrations
                             Id = 1,
                             Address = "Karlovická 668/25",
                             ImageSrc = "/img/location/hotel-karlovicky-svet.jpg",
-                            Latitude = -0.089999999999999997,
+                            Latitude = 51.505000000000003,
                             LocationKindId = 5,
                             LocationTypeId = 1,
-                            Longitude = 51.505000000000003,
+                            Longitude = -0.089999999999999997,
                             Name = "Hotel Karlovický Svět"
                         },
                         new
@@ -369,10 +369,10 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Migrations
                             Id = 2,
                             Address = "Hrací 421/15",
                             ImageSrc = "/img/location/velke-vyhry.jpg",
-                            Latitude = -0.089999999999999997,
+                            Latitude = 52.505000000000003,
                             LocationKindId = 3,
                             LocationTypeId = 2,
-                            Longitude = 52.505000000000003,
+                            Longitude = -0.089999999999999997,
                             Name = "Velké Výhry"
                         },
                         new
@@ -380,10 +380,10 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Migrations
                             Id = 3,
                             Address = "Branická 422/31",
                             ImageSrc = "/img/location/grantova-brana.jpg",
-                            Latitude = -0.089999999999999997,
+                            Latitude = 50.505000000000003,
                             LocationKindId = 2,
                             LocationTypeId = 1,
-                            Longitude = 50.505000000000003,
+                            Longitude = -0.089999999999999997,
                             Name = "Grantova brána"
                         },
                         new
@@ -391,10 +391,10 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Migrations
                             Id = 4,
                             Address = "Univerzitní 402/44",
                             ImageSrc = "/img/location/svetnicka-narodni-knihovna.jpg",
-                            Latitude = -0.58999999999999997,
+                            Latitude = 51.505000000000003,
                             LocationKindId = 4,
                             LocationTypeId = 1,
-                            Longitude = 51.505000000000003,
+                            Longitude = -0.58999999999999997,
                             Name = "Světnická Národní Knihovna"
                         },
                         new
@@ -402,10 +402,10 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Migrations
                             Id = 5,
                             Address = "Obchodní 450/27",
                             ImageSrc = "/img/location/u-kvety.jpg",
-                            Latitude = -0.58999999999999997,
+                            Latitude = 50.505000000000003,
                             LocationKindId = 1,
                             LocationTypeId = 1,
-                            Longitude = 50.505000000000003,
+                            Longitude = -0.58999999999999997,
                             Name = "U Květy"
                         });
                 });

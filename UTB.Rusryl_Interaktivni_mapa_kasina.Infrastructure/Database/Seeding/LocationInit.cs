@@ -14,8 +14,8 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Database.Seeding
                Name = "Hotel Karlovický Svět",
                ImageSrc = "/img/location/hotel-karlovicky-svet.jpg",
                Address = "Karlovická 668/25",
-               Longitude = 51.505,
-               Latitude = -0.09,
+               Longitude = -0.09,
+               Latitude = 51.505,
                LocationTypeId = 1,
                LocationKindId = 5
             });
@@ -26,8 +26,8 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Database.Seeding
                Name = "Velké Výhry",
                ImageSrc = "/img/location/velke-vyhry.jpg",
                Address = "Hrací 421/15",
-               Longitude = 52.505,
-               Latitude = -0.09,
+               Longitude = -0.09,
+               Latitude = 52.505,
                LocationTypeId = 2,
                LocationKindId = 3
             });
@@ -38,8 +38,8 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Database.Seeding
                Name = "Grantova brána",
                ImageSrc = "/img/location/grantova-brana.jpg",
                Address = "Branická 422/31",
-               Longitude = 50.505,
-               Latitude = -0.09,
+               Longitude = -0.09,
+               Latitude = 50.505,
                LocationTypeId = 1,
                LocationKindId = 2
             });
@@ -50,8 +50,8 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Database.Seeding
                Name = "Světnická Národní Knihovna",
                ImageSrc = "/img/location/svetnicka-narodni-knihovna.jpg",
                Address = "Univerzitní 402/44",
-               Longitude = 51.505,
-               Latitude = -0.59,
+               Longitude = -0.59,
+               Latitude = 51.505,
                LocationTypeId = 1,
                LocationKindId = 4
             });
@@ -62,8 +62,8 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Database.Seeding
                Name = "U Květy",
                ImageSrc = "/img/location/u-kvety.jpg",
                Address = "Obchodní 450/27",
-               Longitude = 50.505,
-               Latitude = -0.59,
+               Longitude = -0.59,
+               Latitude = 50.505,
                LocationTypeId = 1,
                LocationKindId = 1
             });

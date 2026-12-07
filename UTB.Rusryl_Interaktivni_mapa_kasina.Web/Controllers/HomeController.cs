@@ -26,7 +26,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Controllers
                 {
                     Title = location.Name,
                     Description = "",
-                    Latititude = location.Latitude,
+                    Latitude = location.Latitude,
                     Longitude = location.Longitude
                 });
             }
