@@ -18,7 +18,7 @@
         window.onload = function () {
             var markers = eval('@Html.Raw(ViewBag.Markers)');
             // Inicializace mapy
-            var map = L.map('map').setView([markers[0].Latitude, markers[0].Longitude], 8);
+            var map = L.map('map').setView([markers[0].Latitude, markers[0].Longitude], 3);
 
             // Nastaveni povinnych atributu openstreetmap
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -28,10 +28,11 @@
             // Pridani jednotlivych pinu do mapy
             markers.forEach(function (item) {
                 L.marker([item.Latitude, item.Longitude])
-                    .bindPopup("<b>" + item.Title + "</b><br />" + item.Description).addTo(map);
+                    .bindPopup("Název: <b>" + item.Title + "</b><br />Typ: " + item.Type + "<br />Druh: " + item.Kind + "<br /> <a href=''>Zobrazit komentáře</a>").addTo(map);
             });
 
             function onMapClick(position) {
+                const popup = L.popup();
                 popup.setLatLng(position.latlng)
                      .setContent("You clicked the map at " + position.latlng.toString())
                      .openOn(map);
@@ -42,42 +43,7 @@
     </script>
 </head>
 <body>
-    <div id="map" style="height: 400px;"></div>
+    <div id="map" style="height: 90vh"></div>
 </body>
 </html>
-@*
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.4/dist/leaflet.css">
-<script type="importmap">
-    {"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.4/dist/leaflet.js"}}
-</script>
-
-<div id="map" style="height: 400px"></div>
-<script type="module">
-    import {LeafletMap, TileLayer, Marker} from 'leaflet';
-    const map = new LeafletMap('map').setView([51.505, -0.09], 13);
-
-    new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-	    maxZoom: 19,
-	    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    ).addTo(map);
-
-    const marker = new Marker([51.5, -0.09]).addTo(map);
-
-    marker.bindPopup("Popup test.");
-
-    const popup = new Popup();
-
-    function onMapClick(e) {
-        popup
-            .setLatLng(e.latlng)
-            .setContent("You clicked the map at " + e.latlng.toString())
-            .openOn(map);
-    }
-
-    map.on('click', onMapClick);
-</script>
-*@
-
-
-<img src="/img/cloudheart_field.svg"/>
 

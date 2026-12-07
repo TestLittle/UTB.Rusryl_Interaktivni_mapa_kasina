@@ -24,24 +24,26 @@
         <span asp-validation-for="ImageSrc" class="text-danger"></span>
     </div>
     <div class="mb-3">
-        <label class="form-label" asp-for="Longitude"></label>
-        <input class="form-control" asp-for="Longitude">
-        <span asp-validation-for="Longitude" class="text-danger"></span>
-    </div>
-    <div class="mb-3">
         <label class="form-label" asp-for="Latitude"></label>
         <input class="form-control" asp-for="Latitude">
         <span asp-validation-for="Latitude" class="text-danger"></span>
     </div>
     <div class="mb-3">
+        <label class="form-label" asp-for="Longitude"></label>
+        <input class="form-control" asp-for="Longitude">
+        <span asp-validation-for="Longitude" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
         <label class="form-label" asp-for="LocationTypeId"></label>
         <input class="form-control" asp-for="LocationTypeId">
         <span asp-validation-for="LocationTypeId" class="text-danger"></span>
+        <p>1 - Location <br /> 2 - Interactive</p>
     </div>
     <div class="mb-3">
         <label class="form-label" asp-for="LocationKindId"></label>
         <input class="form-control" asp-for="LocationKindId">
         <span asp-validation-for="LocationKindId" class="text-danger"></span>
+        <p>1 - obchod <br /> 2 - monument <br /> 3 - kasino <br /> 4 - knihovna <br /> 5 - hotel</p>
     </div>
     <button type="submit" class="btn btn-primary">Edit</button>
     <a asp-action="PinManagement" class="btn btn-danger">Cancel</a>

@@ -1,13 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities
+﻿namespace UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities
 {
     public class MarkerModel
     {
+        public int Id { get; set; }
         public string Title { get; set; }
-        public string Description { get; set; }
+        public string Type { get; set; }
+        public string Kind { get; set; }
         public double Longitude { get; set; }
         public double Latitude { get; set; }
     }
