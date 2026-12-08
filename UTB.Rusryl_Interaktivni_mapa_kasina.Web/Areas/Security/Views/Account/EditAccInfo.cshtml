@@ -6,7 +6,7 @@
 
 <h1>@ViewData["Title"]</h1>
 
-<form asp-action="EditInfo" method="post">
+<form asp-for="EditInfo" method="post">
     <div asp-validation-summary="All" class="text-danger"></div>
     <div class="mb-3">
         <label class="form-label" asp-for="UserName"></label>
@@ -47,7 +47,7 @@
         <input class="form-control" asp-for="Country">
         <span asp-validation-for="Country" class="text-danger"></span>
     </div>
-    <button type="submit" class="btn btn-success">Submit</button>
+    <button type="submit" class="btn btn-primary">Edit</button>
 </form>
 
 <form asp-action="DeleteAccount" method="post">

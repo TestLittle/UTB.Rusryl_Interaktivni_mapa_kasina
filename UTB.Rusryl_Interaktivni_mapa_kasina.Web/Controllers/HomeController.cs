@@ -11,10 +11,12 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Controllers
     public class HomeController : Controller
     {
         ILocationAppService _locationAppService;
+        ILocationKindAppService _locationKindAppService;
 
-        public HomeController(ILocationAppService locationAppService)
+        public HomeController(ILocationAppService locationAppService, ILocationKindAppService locationKindAppService)
         {
             _locationAppService = locationAppService;
+            _locationKindAppService = locationKindAppService;
         }
 
         public IActionResult Index()
@@ -22,25 +24,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Controllers
             List<MarkerModel> markers = new List<MarkerModel>();
             foreach(Location location in _locationAppService.SelectAll())
             {
-                string kind = "";
-                switch (location.LocationKindId)
-                {
-                    case 1:
-                        kind = "obchod";
-                        break;
-                    case 2:
-                        kind = "monument";
-                        break;
-                    case 3:
-                        kind = "kasino";
-                        break;
-                    case 4:
-                        kind = "knihovna";
-                        break;
-                    case 5:
-                        kind = "hotel";
-                        break;
-                }
+                var kind = _locationKindAppService.SelectLocationKindName(location.LocationKindId);
                 markers.Add(new MarkerModel
                 {
                     Id = location.Id,

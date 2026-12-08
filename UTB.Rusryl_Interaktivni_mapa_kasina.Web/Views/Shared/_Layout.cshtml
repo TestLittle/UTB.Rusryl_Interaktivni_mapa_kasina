@@ -1,4 +1,6 @@
-﻿<!DOCTYPE html>
+﻿@using UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction
+@inject IAccountService _accountService;
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -17,42 +19,42 @@
             <div class="container-fluid">
                 <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Interaktivní mapa</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+                aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         @if(User.Identity.IsAuthenticated == true && (User.IsInRole(nameof(Roles.Admin))))
                             {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="Location" asp-action="PinManagement">Pin management</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="Comment" asp-action="CommentManagement">Comment management</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="LocationKind" asp-action="LocationKindManagement">Location kind management</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="Card" asp-action="CardManagement">Card management</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="Game" asp-action="GameManagement">Game management</a>
-                            </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="Location" asp-action="PinManagement">Pin management</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="Comment" asp-action="CommentManagement">Comment management</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="LocationKind" asp-action="LocationKindManagement">Location kind management</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="Card" asp-action="CardManagement">Card management</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="Game" asp-action="GameManagement">Game management</a>
+                                </li>
                             }
-                        
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="Admin" asp-controller="Poker" asp-action="Index">Poker</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="Admin" asp-controller="Roulette" asp-action="Index">Roulette</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="Admin" asp-controller="Blackjack" asp-action="Index">Blackjack</a>
-                        </li>
-                    </ul>
-                    @{
-                        @if(User.Identity.IsAuthenticated == false)
+
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="Poker" asp-action="Index">Poker</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="Roulette" asp-action="Index">Roulette</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="Blackjack" asp-action="Index">Blackjack</a>
+                            </li>
+                        </ul>
+                        @{
+                            @if(User.Identity.IsAuthenticated == false)
                             {
                                 <ul class="navbar-nav navbar-right">
                                     <li class="nav-item"><a class="nav-link text-dark" asp-area="Security" asp-controller="Account" asp-action="Registration">Registration</a></li>
@@ -63,7 +65,7 @@
                             {
                                 <ul class="nav navbar-nav navbar-right">
                                     <li>
-                                        <p class="nav-link">Balance: @User</p>
+                                        <p class="nav-link">Balance: @await _accountService.GetUserBalance(User.Identity.Name)</p>
                                     </li>
                                     <li class="nav-item dropdown">
                                         <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Logged as @User.Identity.Name</a>

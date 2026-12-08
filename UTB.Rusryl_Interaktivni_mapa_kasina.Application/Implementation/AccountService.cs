@@ -34,6 +34,27 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Implementation
             return errors;
         }
 
+        public async Task<bool> EditAccountInfo(EditAccountViewModel vm)
+        {
+            IUser<TKey> user = new UserRecord<TKey>
+            {
+                UserName = vm.UserName,
+                LastName = vm.LastName,
+                Email = vm.Email,
+                Address = vm.Address,
+                City = vm.City,
+                ZipCode = vm.ZipCode,
+                Country = vm.Country
+            };
+            return await _accountManager.EditAccount(user, vm.Password);
+
+        }
+
+        public Task<double?> GetUserBalance(string username)
+        {
+            return _accountManager.GetUserBalance(username);
+        }
+
         public async Task<bool> Login(LoginViewModel vm)
         {
             return await _accountManager.Login(vm.UserName, vm.Password);

@@ -60,6 +60,24 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Managers
             return errors;
         }
 
+        public async Task<bool> EditAccount(IUser<int> userIn, string password)
+        {
+            User user = new User()
+            {
+                UserName = userIn.UserName,
+                FirstName = userIn.FirstName,
+                LastName = userIn.LastName,
+                Email = userIn.Email,
+                Address = userIn.Address,
+                City = userIn.City,
+                ZipCode = userIn.ZipCode,
+                Country = userIn.Country
+            };
+
+            var result = await userManager.UpdateAsync(user);
+            return result.Succeeded;
+        }
+
         public async Task<bool> Login(string username, string password)
         {
             var result = await signInManager.PasswordSignInAsync(username, password, true, true);
@@ -71,6 +89,17 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Managers
             return signInManager.SignOutAsync();
         }
 
+        public async Task<double?> GetUserBalance(string username)
+        {
+            User? user = await userManager.FindByNameAsync(username);
+            if(user == null)
+            {
+                return 0.0;
+            }
+            double? balance = user.Balance;
+            return balance;
+        }
+
         public async Task<bool> DeleteAccount(string username)
         {
             User? user = await userManager.FindByNameAsync(username);
@@ -79,7 +108,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Managers
                 return false;
             }
 
-            IdentityResult result = await userManager.DeleteAsync(user);
+            var result = await userManager.DeleteAsync(user);
             return result.Succeeded;
         }
     }

@@ -117,5 +117,17 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Security.Controllers
             await _accountService.Logout();
             return RedirectToAction(nameof(AccountController.Login));
         }
+
+        [Authorize]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditInfo(EditAccountViewModel vm)
+        {
+            if (ModelState.IsValid)
+            {
+                await _accountService.EditAccountInfo(vm);
+            }
+            return RedirectToAction(nameof(AccountController.EditInfo));
+        }
     }
 }

@@ -18,6 +18,11 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Implementation
             return _locationKindRepository.GetAll().ToList();
         }
 
+        public string? SelectLocationKindName(int id)
+        {
+            return _locationKindRepository.GetById(id).LocationKindName;
+        }
+
         public void Create(LocationKind locationKind)
         {
             _locationKindRepository.Add(locationKind);
