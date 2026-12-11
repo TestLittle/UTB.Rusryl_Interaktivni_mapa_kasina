@@ -34,6 +34,23 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Implementation
             return errors;
         }
 
+        public async Task<EditAccountViewModel> GetAccountEditInfo(string username)
+        {
+            var user = await _accountManager.GetAccountEditInfo(username);
+            EditAccountViewModel userVM = new EditAccountViewModel
+            {
+                UserName = user.UserName,
+                FirstName = user.FirstName,
+                LastName = user.LastName,
+                Address = user.Address,
+                City = user.City,
+                ZipCode = user.ZipCode,
+                Country = user.Country,
+                Email = user.Email
+            };
+            return userVM;
+        }
+
         public async Task<bool> EditAccountInfo(string username, EditAccountViewModel vm)
         {
             IUser<TKey> user = new UserRecord<TKey>

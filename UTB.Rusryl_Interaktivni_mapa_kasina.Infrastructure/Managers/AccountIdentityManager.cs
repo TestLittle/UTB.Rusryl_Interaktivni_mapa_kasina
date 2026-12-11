@@ -60,6 +60,11 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Managers
             return errors;
         }
 
+        public async Task<IUser<int>?> GetAccountEditInfo(string username)
+        {
+            return await userManager.FindByNameAsync(username);
+        }
+
         public async Task<bool> EditAccount(string username, IUser<int> userIn)
         {
             User? user = await userManager.FindByNameAsync(username);
@@ -72,6 +77,10 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Managers
             user.ZipCode = userIn.ZipCode;
             user.Country = userIn.Country;
             var result = await userManager.UpdateAsync(user);
+            if (result.Succeeded)
+            {
+                await signInManager.RefreshSignInAsync(user);
+            }
             return result.Succeeded;
         }
 

@@ -10,6 +10,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction
         Task Logout();
         Task<bool> EditAccountInfo(string username, EditAccountViewModel vm);
         Task<double?> GetUserBalance(string username);
+        Task<EditAccountViewModel> GetAccountEditInfo(string username);
         Task<bool> UpdateUserBalance(string username, double updateBalance);
         Task<bool> DeleteAccount(string username);
     }
