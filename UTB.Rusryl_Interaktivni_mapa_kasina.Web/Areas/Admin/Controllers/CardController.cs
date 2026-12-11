@@ -19,12 +19,13 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
 
         public IActionResult CardManagement(/*int id*/)
         {
+            IList<Card> cards = _cardAppService.SelectAll();
             /*Card? card = _cardAppService.SelectById(id);
             if(card == null)
             {
                 return NotFound();
             }*/
-            return View(/*card*/);
+            return View(cards/*card*/);
         }
 
         [HttpGet]

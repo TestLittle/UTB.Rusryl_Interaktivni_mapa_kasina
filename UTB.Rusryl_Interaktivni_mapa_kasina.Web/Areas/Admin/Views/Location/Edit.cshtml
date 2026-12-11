@@ -35,13 +35,13 @@
     </div>
     <div class="mb-3">
         <label class="form-label" asp-for="LocationTypeId"></label>
-        <input class="form-control" asp-for="LocationTypeId">
+        <input class="form-control" asp-for="LocationTypeId" min="1">
         <span asp-validation-for="LocationTypeId" class="text-danger"></span>
         <p>1 - Location <br /> 2 - Interactive</p>
     </div>
     <div class="mb-3">
         <label class="form-label" asp-for="LocationKindId"></label>
-        <input class="form-control" asp-for="LocationKindId">
+        <input class="form-control" asp-for="LocationKindId" min="1">
         <span asp-validation-for="LocationKindId" class="text-danger"></span>
         <p>1 - obchod <br /> 2 - monument <br /> 3 - kasino <br /> 4 - knihovna <br /> 5 - hotel</p>
     </div>

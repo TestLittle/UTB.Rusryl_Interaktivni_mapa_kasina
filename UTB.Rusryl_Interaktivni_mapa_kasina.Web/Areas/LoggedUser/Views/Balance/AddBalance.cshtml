@@ -1,5 +1,10 @@
-﻿<form asp-action="AddBalance" method="post">
+﻿@{
+    ViewData["Title"] = "Add Balance to account";
+}
+<h1>@ViewData["Title"]</h1>
+
+<form asp-action="AddBalance" method="post">
     <label for="updateBalance">Amount:</label>
-    <input type="number" id="updateBalance" name="updateBalance" />
+    <input type="number" id="updateBalance" name="updateBalance" min="0" />
     <button type="submit" class="btn btn-success">Add balance!</button>
 </form>
