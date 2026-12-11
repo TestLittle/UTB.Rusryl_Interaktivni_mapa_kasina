@@ -108,7 +108,8 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Managers
                 return false;
             }
             user.Balance += updateBalance;
-            return true;
+            var result = await userManager.UpdateAsync(user);
+            return result.Succeeded;
         }
 
         public async Task<bool> DeleteAccount(string username)
