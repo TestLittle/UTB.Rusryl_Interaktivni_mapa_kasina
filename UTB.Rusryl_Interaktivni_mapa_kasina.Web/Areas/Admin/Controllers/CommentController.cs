@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Enums;
@@ -33,6 +34,10 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
         [HttpPost]
         public IActionResult Create(Comment comment)
         {
+            string? userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            int.TryParse(userIdClaim, out int userId);
+
+            comment.UserId = userId;
             _commentAppService.Create(comment);
             return RedirectToAction(nameof(CommentController.CommentManagement));
         }

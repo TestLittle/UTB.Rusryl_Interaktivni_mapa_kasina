@@ -19,6 +19,11 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Implementation
             return _commentRepository.GetAll().ToList();
         }
 
+        public IList<Comment> SelectAllByUser(int userId)
+        {
+            return _commentRepository.GetAll().Where(comment => comment.UserId == userId).ToList();
+        }
+
         public void Create(Comment comment)
         {
             _commentRepository.Add(comment);

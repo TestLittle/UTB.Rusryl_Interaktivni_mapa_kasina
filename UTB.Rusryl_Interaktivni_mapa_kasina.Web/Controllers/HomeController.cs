@@ -1,10 +1,11 @@
 using Microsoft.AspNetCore.Mvc;
-using System.Diagnostics;
 using Newtonsoft.Json;
-using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities;
-using UTB.Rusryl_Interaktivni_mapa_kasina.Web.Models;
-using UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Database;
+using System.Diagnostics;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction;
+using UTB.Rusryl_Interaktivni_mapa_kasina.Application.Implementation;
+using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities;
+using UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Database;
+using UTB.Rusryl_Interaktivni_mapa_kasina.Web.Models;
 
 namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Controllers
 {
@@ -12,11 +13,13 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Controllers
     {
         ILocationAppService _locationAppService;
         ILocationKindAppService _locationKindAppService;
+        ICommentAppService _commentAppService;
 
-        public HomeController(ILocationAppService locationAppService, ILocationKindAppService locationKindAppService)
+        public HomeController(ILocationAppService locationAppService, ILocationKindAppService locationKindAppService, ICommentAppService commentAppService)
         {
             _locationAppService = locationAppService;
             _locationKindAppService = locationKindAppService;
+            _commentAppService = commentAppService;
         }
 
         public IActionResult Index()
@@ -42,6 +45,12 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Controllers
         public IActionResult Privacy()
         {
             return View();
+        }
+
+        public IActionResult Comments()
+        {
+            IList<Comment> comments = _commentAppService.SelectAll();
+            return View(comments);
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

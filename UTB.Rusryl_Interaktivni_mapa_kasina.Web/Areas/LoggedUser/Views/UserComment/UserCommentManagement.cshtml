@@ -1,5 +1,5 @@
-@using UTB.Rusryl_Interaktivni_mapa_kasina.Application.ViewModels
-@model IList<UserCommentViewModel>
+@using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities
+@model IList<Comment>
 
 @{
     ViewData["Title"] = "Comment management";
@@ -14,16 +14,16 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th scope="col">@nameof(UserCommentViewModel.Content)</th>
-                    <th scope="col">@nameof(UserCommentViewModel.DateAndTime)</th>
-                    <th scope="col">@nameof(UserCommentViewModel.LocationId)</th>
+                    <th scope="col">@nameof(Comment.Content)</th>
+                    <th scope="col">@nameof(Comment.DateAndTime)</th>
+                    <th scope="col">@nameof(Comment.LocationId)</th>
                     <th scope="col">Delete</th>
                 </tr>
             </thead>
             <tbody>
                 @for(int i = 0; i < Model.Count; i++)
                 {
-                    UserCommentViewModel comment = Model[i];
+                    Comment comment = Model[i];
                     <tr>
                         <td>@comment.Content</td>
                         <td>@comment.DateAndTime</td>
@@ -40,7 +40,7 @@
     }
     else
     {
-        <p>There are no locations!</p>
+        <p>There are no comments!</p>
     }
 
     @section Scripts
