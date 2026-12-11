@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces.Managers;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Enums;
@@ -61,20 +60,17 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Managers
             return errors;
         }
 
-        public async Task<bool> EditAccount(IUser<int> userIn, string password)
+        public async Task<bool> EditAccount(string username, IUser<int> userIn)
         {
-            User user = new User()
-            {
-                UserName = userIn.UserName,
-                FirstName = userIn.FirstName,
-                LastName = userIn.LastName,
-                Email = userIn.Email,
-                Address = userIn.Address,
-                City = userIn.City,
-                ZipCode = userIn.ZipCode,
-                Country = userIn.Country
-            };
-
+            User? user = await userManager.FindByNameAsync(username);
+            user.UserName = userIn.UserName;
+            user.FirstName = userIn.FirstName;
+            user.LastName = userIn.LastName;
+            user.Email = userIn.Email;
+            user.Address = userIn.Address;
+            user.City = userIn.City;
+            user.ZipCode = userIn.ZipCode;
+            user.Country = userIn.Country;
             var result = await userManager.UpdateAsync(user);
             return result.Succeeded;
         }

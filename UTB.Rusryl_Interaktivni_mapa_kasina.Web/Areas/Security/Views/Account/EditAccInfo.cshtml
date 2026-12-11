@@ -1,13 +1,12 @@
-﻿@using UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Identity
-@model User
+﻿@using UTB.Rusryl_Interaktivni_mapa_kasina.Application.ViewModels
+@model EditAccountViewModel
 @{
     ViewData["Title"] = "Edit Account Information";
 }
 
 <h1>@ViewData["Title"]</h1>
 
-<form asp-for="EditInfo" method="post">
-    <div asp-validation-summary="All" class="text-danger"></div>
+<form asp-action="EditInfo" method="post">
     <div class="mb-3">
         <label class="form-label" asp-for="UserName"></label>
         <input class="form-control" asp-for="UserName">
@@ -16,6 +15,7 @@
     <div class="mb-3">
         <label class="form-label" asp-for="Email"></label>
         <input class="form-control" asp-for="Email">
+        <span asp-validation-for="Email" class="text-danger"></span>
     </div>
     <div class="mb-3">
         <label class="form-label" asp-for="FirstName"></label>
@@ -58,5 +58,6 @@
 </form>
 
 @section Scripts{
+    <partial name="_ValidationScriptsPartial" />
     <script src="~/js/dialogs.js"></script>
 }

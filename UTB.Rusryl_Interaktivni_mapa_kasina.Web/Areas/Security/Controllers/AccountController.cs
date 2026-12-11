@@ -92,14 +92,6 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Security.Controllers
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> EditInfo()
-        {
-            return RedirectToAction(nameof(AccountController.Login));
-        }
-
-        [Authorize]
-        [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteAccount()
         {
             string? username = User.Identity?.Name;
@@ -123,11 +115,12 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Security.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> EditInfo(EditAccountViewModel vm)
         {
+            string username = User.Identity.Name;
             if (ModelState.IsValid)
             {
-                await _accountService.EditAccountInfo(vm);
+                await _accountService.EditAccountInfo(username, vm);
             }
-            return RedirectToAction(nameof(AccountController.EditInfo));
+            return RedirectToAction(nameof(AccountController.EditAccInfo));
         }
     }
 }

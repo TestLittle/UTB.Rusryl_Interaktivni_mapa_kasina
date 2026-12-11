@@ -34,11 +34,12 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Implementation
             return errors;
         }
 
-        public async Task<bool> EditAccountInfo(EditAccountViewModel vm)
+        public async Task<bool> EditAccountInfo(string username, EditAccountViewModel vm)
         {
             IUser<TKey> user = new UserRecord<TKey>
             {
                 UserName = vm.UserName,
+                FirstName = vm.FirstName,
                 LastName = vm.LastName,
                 Email = vm.Email,
                 Address = vm.Address,
@@ -46,7 +47,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Implementation
                 ZipCode = vm.ZipCode,
                 Country = vm.Country
             };
-            return await _accountManager.EditAccount(user, vm.Password);
+            return await _accountManager.EditAccount(username, user);
 
         }
 
