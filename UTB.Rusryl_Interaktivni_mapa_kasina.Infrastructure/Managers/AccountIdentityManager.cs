@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Identity;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces.Managers;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Enums;
@@ -98,6 +99,16 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Managers
             }
             double? balance = user.Balance;
             return balance;
+        }
+
+        public async Task<bool> UpdateUserBalance(string username, double updateBalance)
+        {
+            User? user = await userManager.FindByNameAsync(username);
+            if (user == null) {
+                return false;
+            }
+            user.Balance += updateBalance;
+            return true;
         }
 
         public async Task<bool> DeleteAccount(string username)

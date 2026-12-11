@@ -9,6 +9,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces.Manager
         Task Logout();
         Task<bool> EditAccount(IUser<TKey> user, string password);
         Task<double?> GetUserBalance(string username);
+        Task<bool> UpdateUserBalance(string username, double updateBalance);
         Task<bool> DeleteAccount(string username);
     }
 }

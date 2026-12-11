@@ -72,7 +72,10 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
         [HttpPost]
         public IActionResult Edit(Location location)
         {
-            _locationAppService.Edit(location);
+            if(location != null)
+            {
+                _locationAppService.Edit(location);
+            }
             return RedirectToAction(nameof(LocationController.PinManagement));
         }
     }

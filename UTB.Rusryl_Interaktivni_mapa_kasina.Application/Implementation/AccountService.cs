@@ -55,6 +55,11 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Implementation
             return _accountManager.GetUserBalance(username);
         }
 
+        public Task<bool> UpdateUserBalance(string username, double updateBalance)
+        {
+            return _accountManager.UpdateUserBalance(username, updateBalance);
+        }
+
         public async Task<bool> Login(LoginViewModel vm)
         {
             return await _accountManager.Login(vm.UserName, vm.Password);
