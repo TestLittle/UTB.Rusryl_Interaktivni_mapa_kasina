@@ -32,7 +32,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Areas\LoggedUser\Controllers\" />
     <Folder Include="wwwroot\img\" />
   </ItemGroup>
 

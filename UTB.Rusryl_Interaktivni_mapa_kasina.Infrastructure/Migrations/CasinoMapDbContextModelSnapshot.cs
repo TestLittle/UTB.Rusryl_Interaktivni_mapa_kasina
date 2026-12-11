@@ -545,6 +545,9 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Migrations
                     b.Property<double?>("Balance")
                         .HasColumnType("double");
 
+                    b.Property<int?>("CardId")
+                        .HasColumnType("int");
+
                     b.Property<string>("City")
                         .HasColumnType("longtext");
 
@@ -605,6 +608,8 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Migrations
                         .HasColumnType("longtext");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CardId");
 
                     b.HasIndex("NormalizedEmail")
                         .HasDatabaseName("EmailIndex");
@@ -739,6 +744,15 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Migrations
                     b.Navigation("LocationKind");
 
                     b.Navigation("LocationType");
+                });
+
+            modelBuilder.Entity("UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Identity.User", b =>
+                {
+                    b.HasOne("UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Card", "Card")
+                        .WithMany()
+                        .HasForeignKey("CardId");
+
+                    b.Navigation("Card");
                 });
 
             modelBuilder.Entity("UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Location", b =>

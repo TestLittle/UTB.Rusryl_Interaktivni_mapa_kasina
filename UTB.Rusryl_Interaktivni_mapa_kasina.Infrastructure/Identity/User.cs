@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Identity;
+using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces;
 
 namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Identity
@@ -13,6 +14,8 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Identity
         public virtual string? ZipCode { get; set; }
         public virtual string? Country { get; set; }
         public virtual double? Balance { get; set; }
+        public virtual int? CardId { get; set; }
+        public virtual Card? Card { get; set; }
 
     }
 }

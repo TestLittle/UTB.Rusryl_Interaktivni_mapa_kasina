@@ -1,4 +1,5 @@
 ﻿
+using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces;
 
 namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Records
@@ -15,5 +16,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Records
         public string? ZipCode { get; set; }
         public string? Country { get; set; }
         public double? Balance { get; set; }
+        public int? CardId { get; set; }
+        public Card? Card { get; set; }
     }
 }

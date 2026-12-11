@@ -1,4 +1,6 @@
 ﻿
+using System.ComponentModel.DataAnnotations.Schema;
+
 namespace UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces
 {
     public interface IUser<TKey> : IEntity<TKey>
@@ -12,5 +14,8 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces
         string? ZipCode { get; set; }
         string? Country { get; set; }
         double? Balance { get; set; }
+        [ForeignKey(nameof(Card))]
+        int? CardId { get; set; }
+        Card? Card { get; set; }
     }
 }
