@@ -28,7 +28,7 @@
             // Pridani jednotlivych pinu do mapy
             markers.forEach(function (item) {
                 L.marker([item.Latitude, item.Longitude])
-                    .bindPopup("Název: <b>" + item.Title + "</b><br />Typ: " + item.Type + "<br />Druh: " + item.Kind + "<br /> <a href='/LoggedUser/UserComments/'>Zobrazit komentáře</a>").addTo(map);
+                    .bindPopup("Název: <b>" + item.Title + "</b><br />Typ: " + item.Type + "<br />Druh: " + item.Kind + "<br /> <a href='/Home/Comments/'>Zobrazit komentáře</a>").addTo(map);
             });
 
             function onMapClick(position) {
