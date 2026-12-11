@@ -1,0 +1,26 @@
+@using UTB.Rusryl_Interaktivni_mapa_kasina.Application.ViewModels
+@model UserCommentViewModel
+
+@{
+    ViewData["Title"] = "Create New Comment";
+}
+<h1>@ViewData["Title"]</h1>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3">
+        <label class="form-label" asp-for="Content"></label>
+        <input class="form-control" asp-for="Content">
+    </div>
+    <div class="mb-3">
+        <label class="form-label" asp-for="LocationId"></label>
+        <input class="form-control" asp-for="LocationId" min="1">
+    </div>
+    <button type="submit" class="btn btn-success">Submit</button>
+    <a asp-action="UserCommentManagement" class="btn btn-danger">Cancel</a>
+</form>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -24,7 +24,16 @@
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
-                        @if(User.Identity.IsAuthenticated == true && (User.IsInRole(nameof(Roles.Admin))))
+                        @if (User.Identity.IsAuthenticated == true && (User.IsInRole(nameof(Roles.LoggedUser))) && !(User.IsInRole(nameof(Roles.Admin))))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="LoggedUser" asp-controller="UserLocation" asp-action="UserLocationManagement">Pin management</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="LoggedUser" asp-controller="UserComment" asp-action="UserCommentManagement">Comment management</a>
+                                </li>
+                            }
+                            @if(User.Identity.IsAuthenticated == true && (User.IsInRole(nameof(Roles.Admin))))
                             {
                                 <li class="nav-item">
                                     <a class="nav-link text-dark" asp-area="Admin" asp-controller="Location" asp-action="PinManagement">Pin management</a>
