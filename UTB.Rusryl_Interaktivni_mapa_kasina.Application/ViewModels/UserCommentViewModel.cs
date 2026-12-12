@@ -1,7 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities;
-using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces;
 
 namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.ViewModels
 {

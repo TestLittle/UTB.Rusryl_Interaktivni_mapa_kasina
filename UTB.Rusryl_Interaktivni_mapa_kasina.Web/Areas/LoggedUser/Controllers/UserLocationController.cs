@@ -33,5 +33,28 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.LoggedUser.Controllers
             _locationAppService.Create(location);
             return RedirectToAction(nameof(UserLocationController.UserLocationManagement));
         }
+
+        [HttpGet]
+        public IActionResult Edit(int id)
+        {
+            Location? location = _locationAppService.SelectById(id);
+            if(location != null)
+            {
+                return View(location);
+            }
+            return View();
+        }
+
+        [ValidateAntiForgeryToken]
+        [HttpPost]
+        public IActionResult Edit(Location location)
+        {
+            if(location != null)
+            {
+                location.LocationTypeId = 1;
+                _locationAppService.Edit(location);
+            }
+            return RedirectToAction(nameof(UserLocationController.UserLocationManagement));
+        }
     }
 }

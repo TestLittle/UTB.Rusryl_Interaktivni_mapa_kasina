@@ -18,6 +18,8 @@
                     <th scope="col">@nameof(Location.Address)</th>
                     <th scope="col">@nameof(Location.ImageSrc)</th>
                     <td scope="col">@nameof(Location.LocationKindId)</td>
+                    <th scope="col">Edit</th>
+                    <th scope="col">Delete</th>
                 </tr>
             </thead>
             <tbody>
@@ -30,6 +32,12 @@
                         <td>@location.ImageSrc</td>
                         <td scope="col">@location.LocationKindId</td>
                     </tr>
+                    <td><a class="btn btn-primary" asp-action="Edit" asp-route-id="@location.Id">Edit</a></td>
+                    <td>
+                        <form asp-action="Delete" asp-route-id="@location.Id" method="post" onclick="return confirmDelete();">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </td>
                 }
             </tbody>
         </table>
