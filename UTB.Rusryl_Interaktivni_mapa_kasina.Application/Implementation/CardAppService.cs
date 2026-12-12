@@ -27,14 +27,20 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Implementation
             _cardRepository.Add(card);
         }
 
-        public void Edit(int id)
+        public bool Edit(Card editedCard)
         {
-            Card? card = _cardRepository.GetById(id);
-
-            if (card != null)
+            bool edited = false;
+            Card? card = _cardRepository.GetById(editedCard.Id);
+            if(card != null)
             {
+                card.CardNumber = editedCard.CardNumber;
+                card.ExpirationDate = editedCard.ExpirationDate;
+                card.SecurityCode = editedCard.SecurityCode;
+                card.CardTypeId = editedCard.CardTypeId;
                 _cardRepository.Edit(card);
+                edited = true;
             }
+            return edited;
         }
 
         public bool Delete(int id)

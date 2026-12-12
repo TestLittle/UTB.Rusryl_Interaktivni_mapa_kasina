@@ -7,7 +7,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction
         IList<Card> SelectAll();
         public Card? SelectById(int id);
         void Create(Card card);
-        void Edit(int id);
+        bool Edit(Card editedCard);
         bool Delete(int id);
     }
 }

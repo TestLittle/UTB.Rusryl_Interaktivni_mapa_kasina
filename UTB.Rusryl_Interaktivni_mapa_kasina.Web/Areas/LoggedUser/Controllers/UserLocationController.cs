@@ -1,7 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using System.Security.Claims;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction;
-using UTB.Rusryl_Interaktivni_mapa_kasina.Application.Implementation;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities;
 
 namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.LoggedUser.Controllers

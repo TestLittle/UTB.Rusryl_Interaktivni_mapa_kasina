@@ -1,10 +1,20 @@
-﻿@{
+﻿@using UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction
+@inject IAccountService _accountService
+@{
     ViewData["Title"] = "Add Balance to account";
+    int? id = await _accountService.GetUserCardId(User.Identity.Name);
 }
 <h1>@ViewData["Title"]</h1>
 
-<form asp-action="AddBalance" method="post">
-    <label for="updateBalance">Amount:</label>
-    <input type="number" id="updateBalance" name="updateBalance" min="0" />
-    <button type="submit" class="btn btn-success">Add balance!</button>
-</form>
+@if(id != null)
+{
+    <form asp-action="AddBalance" method="post">
+        <label for="updateBalance">Amount:</label>
+        <input type="number" id="updateBalance" name="updateBalance" min="0" />
+        <button type="submit" class="btn btn-success">Add balance!</button>
+    </form>
+}
+else
+{
+    <p>You have no card attached to your account! Add a card in the Edit Account section.</p>
+}

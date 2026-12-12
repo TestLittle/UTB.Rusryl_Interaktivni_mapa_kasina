@@ -1,0 +1,55 @@
+@using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities
+@model Card
+
+@{
+    ViewData["Title"] = "Card management";
+}
+<h1>@ViewData["Title"]</h1>
+
+@if(Model == null)
+{
+    <a class ="btn btn-primary" asp-action="Create">Add Card</a>
+}
+
+@{
+    if(Model != null)
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">@nameof(Card.Id)</th>
+                    <th scope="col">@nameof(Card.CardNumber)</th>
+                    <th scope="col">@nameof(Card.ExpirationDate)</th>
+                    <th scope="col">@nameof(Card.SecurityCode)</th>
+                    <th scope="col">@nameof(Card.CardTypeId)</th>
+                    <th scope="col">Edit</th>
+                    <th scope="col">Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row">@Model.Id</th>
+                    <td>@Model.CardNumber</td>
+                    <td>@Model.ExpirationDate</td>
+                    <td>@Model.SecurityCode</td>
+                    <td scope="col">@Model.CardTypeId</td>
+                    <td><a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id">Edit</a></td>
+                    <td>
+                        <form asp-action="Delete" asp-route-id="@Model.Id" method="post" onclick="return confirmDelete();">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>There are no cards!</p>
+    }
+
+    @section Scripts
+    {
+        <script src="~/js/dialogs.js"></script>
+    }
+}

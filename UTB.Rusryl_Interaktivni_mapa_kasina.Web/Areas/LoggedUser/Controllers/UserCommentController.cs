@@ -2,7 +2,6 @@
 using System.Security.Claims;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities;
-using UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers;
 
 namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.LoggedUser.Controllers
 {

@@ -4,28 +4,34 @@ using UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Enums;
 
-namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
+namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.LoggedUser.Controllers
 {
-    [Area(nameof(Admin))]
-    [Authorize(Roles = nameof(Roles.Admin))]
+    [Area(nameof(LoggedUser))]
+    [Authorize(Roles = nameof(Roles.LoggedUser))]
     public class CardController : Controller
     {
         ICardAppService _cardAppService;
+        IAccountService _accountService;
 
-        public CardController(ICardAppService cardAppService)
+        public CardController(ICardAppService cardAppService, IAccountService accountService)
         {
             _cardAppService = cardAppService;
+            _accountService = accountService;
         }
 
-        public IActionResult CardManagement(/*int id*/)
+        public async Task<IActionResult> CardManagement()
         {
-            IList<Card> cards = _cardAppService.SelectAll();
-            /*Card? card = _cardAppService.SelectById(id);
+            int? cardId = await _accountService.GetUserCardId(User.Identity.Name);
+            if(cardId == null)
+            {
+                return View();
+            }
+            Card? card = _cardAppService.SelectById((int)cardId);
             if(card == null)
             {
                 return NotFound();
-            }*/
-            return View(cards/*card*/);
+            }
+            return View(card);
         }
 
         [HttpGet]
@@ -60,6 +66,29 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
             {
                 return NotFound();
             }
+        }
+
+        [HttpGet]
+        public IActionResult Edit(int id)
+        {
+            Card? card = _cardAppService.SelectById(id);
+            if(card != null)
+            {
+                return View(card);
+            }
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Edit(Card card)
+        {
+            bool edited = _cardAppService.Edit(card);
+            if (edited)
+            {
+                return RedirectToAction(nameof(CardController.CardManagement));
+            }
+            return NotFound();
         }
     }
 }
