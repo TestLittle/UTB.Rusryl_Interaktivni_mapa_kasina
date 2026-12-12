@@ -24,6 +24,11 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Implementation
             return _commentRepository.GetAll().Where(comment => comment.UserId == userId).ToList();
         }
 
+        public IList<Comment> SelectAllByLocation(int locationId)
+        {
+            return _commentRepository.GetAll().Where(comment => comment.LocationId == locationId).ToList();
+        }
+
         public void Create(Comment comment)
         {
             _commentRepository.Add(comment);

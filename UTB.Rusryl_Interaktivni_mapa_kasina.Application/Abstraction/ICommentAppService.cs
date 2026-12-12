@@ -6,6 +6,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction
     {
         IList<Comment> SelectAll();
         IList<Comment> SelectAllByUser(int userId);
+        IList<Comment> SelectAllByLocation(int locationId);
         void Create(Comment comment);
         bool Delete(int id);
     }

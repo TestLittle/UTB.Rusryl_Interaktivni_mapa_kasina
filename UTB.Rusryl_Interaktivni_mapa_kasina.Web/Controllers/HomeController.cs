@@ -53,6 +53,12 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Controllers
             return View(comments);
         }
 
+        public IActionResult Comments(int id)
+        {
+            IList<Comment> comments = _commentAppService.SelectAllByLocation(id);
+            return View(comments);
+        }
+
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {
