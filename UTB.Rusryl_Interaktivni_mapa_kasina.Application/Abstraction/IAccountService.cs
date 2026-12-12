@@ -1,12 +1,15 @@
 ﻿using UTB.Rusryl_Interaktivni_mapa_kasina.Application.ViewModels;
+using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Enums;
 
 namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction
 {
     public interface IAccountService
     {
+        IList<IUser<int>> SelectAll();
         Task<string[]> Registration(RegistrationViewModel vm, params Roles[] roles);
         Task<bool> Login(LoginViewModel vm);
+        Task<EditAccountViewModel> GetUserInfo(int id);
         Task Logout();
         Task<bool> EditAccountInfo(string username, EditAccountViewModel vm);
         Task<double?> GetUserBalance(string username);

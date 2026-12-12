@@ -4,6 +4,8 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces.Manager
 {
     public interface IAccountManager<TKey> where TKey : notnull
     {
+        IList<IUser<int>> SelectAll();
+        Task<IUser<TKey>?> GetUserInfo(int id);
         Task<string[]> Create(IUser<TKey> user, string password, params Roles[] roles);
         Task<bool> Login(string username, string password);
         Task Logout();

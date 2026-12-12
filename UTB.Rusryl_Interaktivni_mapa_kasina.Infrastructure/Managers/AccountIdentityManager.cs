@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using System.Numerics;
+using Microsoft.AspNetCore.Identity;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces.Managers;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Enums;
@@ -15,6 +16,17 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Managers
         {
             this.userManager = userManager;
             this.signInManager = signInManager;
+        }
+
+        public IList<IUser<int>> SelectAll()
+        {
+            List<User> users = userManager.Users.ToList();
+            return users.Cast<IUser<int>>().ToList();
+        }
+
+        public async Task<IUser<int>?> GetUserInfo(int id)
+        {
+            return await userManager.FindByIdAsync(id.ToString());;
         }
 
         public async Task<string[]> Create(IUser<int> userIn, string password, params Roles[] roles)

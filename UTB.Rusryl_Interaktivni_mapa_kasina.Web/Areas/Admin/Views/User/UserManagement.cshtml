@@ -1,0 +1,64 @@
+@using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces
+@model IList<IUser<int>>
+
+@{
+    ViewData["Title"] = "User management";
+}
+<h1>@ViewData["Title"]</h1>
+
+@{
+    if(Model != null && Model.Count > 0)
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">@nameof(IUser<int>.Id)</th>
+                    <th scope="col">@nameof(IUser<int>.UserName)</th>
+                    <th scope="col">@nameof(IUser<int>.Email)</th>
+                    <th scope="col">@nameof(IUser<int>.FirstName)</th>
+                    <th scope="col">@nameof(IUser<int>.LastName)</th>
+                    <th scope="col">@nameof(IUser<int>.Address)</th>
+                    <th scope="col">@nameof(IUser<int>.City)</th>
+                    <th scope="col">@nameof(IUser<int>.ZipCode)</th>
+                    <th scope="col">@nameof(IUser<int>.Country)</th>
+                    <th scope="col">@nameof(IUser<int>.Balance)</th>
+                    <th scope="col">Edit</th>
+                    <th scope="col">Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for(int i = 0; i < Model.Count; i++)
+                {
+                    IUser<int> user = Model[i];
+                    <tr>
+                        <th scope="row">@user.Id</th>
+                        <td>@user.UserName</td>
+                        <td>@user.Email</td>
+                        <td>@user.FirstName</td>
+                        <td>@user.LastName</td>
+                        <td>@user.Address</td>
+                        <td>@user.City</td>
+                        <td>@user.ZipCode</td>
+                        <td>@user.Country</td>
+                        <td>@user.Balance</td>
+                        <td><a class="btn btn-primary" asp-action="EditInfo" asp-route-id="@user.Id">Edit</a></td>
+                        <td>
+                            <form asp-action="Delete" asp-route-id="@user.Id" method="post" onclick="return confirmDelete();">
+                                <button type="submit" class="btn btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>There are no users!</p>
+    }
+
+    @section Scripts
+    {
+        <script src="~/wwwroot/js/dialogs.js"></script>
+    }
+}

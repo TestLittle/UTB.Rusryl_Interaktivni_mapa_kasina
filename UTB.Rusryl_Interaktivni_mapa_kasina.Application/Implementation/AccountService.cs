@@ -16,6 +16,28 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Implementation
             _accountManager = accountManager;
         }
 
+        public IList<IUser<int>> SelectAll()
+        {
+            return _accountManager.SelectAll();
+        }
+
+        public async Task<EditAccountViewModel> GetUserInfo(int id)
+        {
+            var user = await _accountManager.GetUserInfo(id);
+            EditAccountViewModel userVM = new EditAccountViewModel
+            {
+                UserName = user.UserName,
+                FirstName = user.FirstName,
+                LastName = user.LastName,
+                Address = user.Address,
+                City = user.City,
+                ZipCode = user.ZipCode,
+                Country = user.Country,
+                Email = user.Email
+            };
+            return userVM;
+        }
+
         public async Task<string[]> Registration(RegistrationViewModel vm, params Roles[] roles)
         {
             IUser<TKey> user = new UserRecord<TKey>
