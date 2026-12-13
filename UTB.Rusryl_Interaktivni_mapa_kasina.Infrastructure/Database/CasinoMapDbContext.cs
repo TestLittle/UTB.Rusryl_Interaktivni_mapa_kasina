@@ -16,6 +16,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Database
         public DbSet<Game> Games { get; set; }
         public DbSet<Card> Cards { get; set; }
         public DbSet<CardType> CardTypes { get; set; }
+        public DbSet<UserLocation> UserLocations {get; set; }
 
         public CasinoMapDbContext(DbContextOptions<CasinoMapDbContext> options) : base(options)
         {

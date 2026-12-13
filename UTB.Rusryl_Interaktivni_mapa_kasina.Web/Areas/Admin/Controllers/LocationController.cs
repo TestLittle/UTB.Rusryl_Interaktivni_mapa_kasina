@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities;
@@ -11,10 +12,12 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
     public class LocationController : Controller
     {
         ILocationAppService _locationAppService;
+        IUserLocationAppService _userLocationAppService;
 
-        public LocationController(ILocationAppService locationAppService)
+        public LocationController(ILocationAppService locationAppService, IUserLocationAppService userLocationAppService)
         {
             _locationAppService = locationAppService;
+            _userLocationAppService = userLocationAppService;
         }
 
         public IActionResult PinManagement()
@@ -36,6 +39,16 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
             if (ModelState.IsValid)
             {
                 _locationAppService.Create(location);
+
+                var userIdString = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                int.TryParse(userIdString, out int userId);
+                UserLocation userLocation = new UserLocation()
+                {
+                    UserId = userId,
+                    LocationId = location.Id
+                };
+                _userLocationAppService.Create(userLocation);
+                
                 return RedirectToAction(nameof(LocationController.PinManagement));
             }
             return View(location);

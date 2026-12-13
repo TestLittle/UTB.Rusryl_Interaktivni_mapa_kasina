@@ -4,7 +4,7 @@ using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces;
 
 namespace UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities
 {
-    public class UserLocation
+    public class UserLocation : Entity<int>
     {
         [ForeignKey(nameof(User))]
         public int UserId { get; set; }
