@@ -1,7 +1,7 @@
 function confirmDelete(){
-    return confirm("Are you sure? The item will be deleted permanently.");
+    return confirm("Jste si jistí? Položka bude navždy smazána.");
 }
 
 function confirmAccountDelete(){
-    return confirm("Are you sure? The account will be deleted permanently.");
+    return confirm("Jste si jistí? Účet bude navždy vymazán.");
 }
