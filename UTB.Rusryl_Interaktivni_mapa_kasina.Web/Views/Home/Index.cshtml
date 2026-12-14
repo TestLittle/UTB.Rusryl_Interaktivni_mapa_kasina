@@ -1,7 +1,7 @@
 ﻿@using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities
 @model Location
 @{
-    ViewData["Title"] = "Main Map";
+    ViewData["Title"] = "Hlavní mapa";
 }
 
 <!DOCTYPE html>
@@ -34,7 +34,7 @@
             function onMapClick(position) {
                 const popup = L.popup();
                 popup.setLatLng(position.latlng)
-                     .setContent("You clicked the map at " + position.latlng.toString())
+                     .setContent("Kliknuli jste na pozici " + position.latlng.toString() + " na mapě.")
                      .openOn(map);
             }
 

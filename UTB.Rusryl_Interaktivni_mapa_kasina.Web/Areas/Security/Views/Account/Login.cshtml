@@ -1,7 +1,7 @@
 ﻿@using UTB.Rusryl_Interaktivni_mapa_kasina.Application.ViewModels
 @model LoginViewModel
 @{
-    ViewData["Title"] = "Log In";
+    ViewData["Title"] = "Přihlásit se";
 }
 
 @section Styles{
@@ -11,29 +11,29 @@
 <div id="registration-login-form">
     <form asp-action="Login" class="form-signin" method="post">
 
-        <h1 class="h3 mb-3 font-weight-normal" style="text-align:center">Login</h1>
+        <h1 class="h3 mb-3 font-weight-normal" style="text-align:center">Přihlášení</h1>
 
         <br />
         @{
             if(Model?.LoginFailed == true)
             {
-                <div class="text-danger">Login unsuccessful.</div>
+                <div class="text-danger">Přihlášení nesupělo.</div>
             }
         }
         <div asp-validation-summary="All" class="text-danger"></div>
         
-        <input asp-for="UserName" type="text" id="inpUsername" class="form-control" placeholder="Username" />
+        <input asp-for="UserName" type="text" id="inpUsername" class="form-control" placeholder="Uživatelské jméno" />
         <span asp-validation-for="UserName" class="text-danger"></span>
 
-        <input asp-for="Password" type="password" id="inpPassword" class="form-control" placeholder="Password" />
+        <input asp-for="Password" type="password" id="inpPassword" class="form-control" placeholder="Heslo" />
         <br />
 
         <div class="text-center">
-            <button class="btn btn-success btn-block" type="submit">Log In</button>
+            <button class="btn btn-success btn-block" type="submit">Přihlásit se</button>
         </div>
         <br />
         <hr />
-        <a asp-action="Registration" class="btn btn-secondary btn-block text-white" type="button" id="btnRegister">Create an account</a>
+        <a asp-action="Registration" class="btn btn-secondary btn-block text-white" type="button" id="btnRegister">Vytvořit účet</a>
     </form>
 </div>
 

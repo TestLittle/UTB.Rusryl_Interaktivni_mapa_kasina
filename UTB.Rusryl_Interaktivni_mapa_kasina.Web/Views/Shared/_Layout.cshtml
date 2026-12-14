@@ -27,38 +27,38 @@
                         @if (User.Identity.IsAuthenticated == true && (User.IsInRole(nameof(Roles.LoggedUser))) && !(User.IsInRole(nameof(Roles.Admin))))
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="LoggedUser" asp-controller="UserLocation" asp-action="UserLocationManagement">Pin management</a>
+                                    <a class="nav-link text-dark" asp-area="LoggedUser" asp-controller="UserLocation" asp-action="UserLocationManagement">Správa pinů</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="LoggedUser" asp-controller="UserComment" asp-action="UserCommentManagement">Comment management</a>
+                                    <a class="nav-link text-dark" asp-area="LoggedUser" asp-controller="UserComment" asp-action="UserCommentManagement">Správa komentářů</a>
                                 </li>
                             }
                             @if(User.Identity.IsAuthenticated == true && (User.IsInRole(nameof(Roles.Admin))))
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="Location" asp-action="PinManagement">Pin management</a>
+                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="Location" asp-action="PinManagement">Správa pinů</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="Comment" asp-action="CommentManagement">Comment management</a>
+                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="Comment" asp-action="CommentManagement">Správa komentářů</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="LocationKind" asp-action="LocationKindManagement">Location kind management</a>
+                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="LocationKind" asp-action="LocationKindManagement">Správa druhů lokací</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="Card" asp-action="CardManagement">Card management</a>
+                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="Card" asp-action="CardManagement">Správa karet</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="Game" asp-action="GameManagement">Game management</a>
+                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="Game" asp-action="GameManagement">Správa her</a>
                                 </li>
                             }
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Comments">Comments</a>
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Comments">Komentáře</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="Admin" asp-controller="Poker" asp-action="Index">Poker</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="Roulette" asp-action="Index">Roulette</a>
+                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="Roulette" asp-action="Index">Ruleta</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="Admin" asp-controller="Blackjack" asp-action="Index">Blackjack</a>
@@ -68,18 +68,18 @@
                             @if(User.Identity.IsAuthenticated == false)
                             {
                                 <ul class="navbar-nav navbar-right">
-                                    <li class="nav-item"><a class="nav-link text-dark" asp-area="Security" asp-controller="Account" asp-action="Registration">Registration</a></li>
-                                    <li class="nav-item"><a class="nav-link text-dark" asp-area="Security" asp-controller="Account" asp-action="Login">Log In</a></li>
+                                    <li class="nav-item"><a class="nav-link text-dark" asp-area="Security" asp-controller="Account" asp-action="Registration">Registrace</a></li>
+                                    <li class="nav-item"><a class="nav-link text-dark" asp-area="Security" asp-controller="Account" asp-action="Login">Přihlášení</a></li>
                                 </ul>
                             }
                             else
                             {
                                 <ul class="nav navbar-nav navbar-right">
                                     <li>
-                                        <p class="nav-link">Balance: @await _accountService.GetUserBalance(User.Identity.Name)</p>
+                                        <p class="nav-link">Žetony: @await _accountService.GetUserBalance(User.Identity.Name)</p>
                                     </li>
                                     <li class="nav-item dropdown">
-                                        <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Logged as @User.Identity.Name</a>
+                                        <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Přihlášen jako @User.Identity.Name</a>
                                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                                             <li>
                                                 <a class="dropdown-item text-dark" asp-area="LoggedUser" asp-controller="Balance" asp-action="AddBalance">Add Balance</a>

@@ -18,14 +18,28 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Implementation
             return _userLocationRepository.GetAll(userLocation => userLocation.UserId == userId).ToList();
         }
 
-        public IList<UserLocation> SelectByLocationId(int locationId)
+        public UserLocation SelectByLocationId(int locationId)
         {
-            return _userLocationRepository.GetAll(userLocation => userLocation.LocationId == locationId).ToList();
+            IList<UserLocation> userLocations = _userLocationRepository.GetAll(userLocation => userLocation.LocationId == locationId).ToList();
+            return userLocations[0];
         }
 
         public void Create(UserLocation userLocation)
         {
             _userLocationRepository.Add(userLocation);
+        }
+
+        public bool IsVisited(int locationId)
+        {
+            UserLocation userLocation = SelectByLocationId(locationId);
+            return userLocation.Visited;
+        }
+
+        public void SetVisited(int locationId, bool isVisited)
+        {
+            UserLocation userLocation = SelectByLocationId(locationId);
+            userLocation.Visited = isVisited;
+            _userLocationRepository.Edit(userLocation);
         }
     }
 }
