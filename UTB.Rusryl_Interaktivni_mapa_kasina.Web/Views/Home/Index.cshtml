@@ -52,15 +52,6 @@
                         });
                     }); 
             });
-
-            function onMapClick(position) {
-                const popup = L.popup();
-                popup.setLatLng(position.latlng)
-                     .setContent("Kliknuli jste na pozici " + position.latlng.toString() + " na mapě.")
-                     .openOn(map);
-            }
-
-            map.on('click', onMapClick);
         };
     </script>
 </head>
