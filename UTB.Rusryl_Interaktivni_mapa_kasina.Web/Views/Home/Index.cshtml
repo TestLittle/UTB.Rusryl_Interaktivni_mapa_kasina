@@ -1,5 +1,6 @@
 ﻿@using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities
 @model Location
+
 @{
     ViewData["Title"] = "Hlavní mapa";
 }
@@ -27,8 +28,29 @@
 
             // Pridani jednotlivych pinu do mapy
             markers.forEach(function (item) {
-                L.marker([item.Latitude, item.Longitude])
-                    .bindPopup("Název: <b>" + item.Title + "</b><br />Typ: " + item.Type + "<br />Druh: " + item.Kind + "<br /> <a href='/Home/Comments/" + item.Id + "'>Zobrazit komentáře</a>").addTo(map);
+                var locationId = item.Id;
+                var marker = L.marker([item.Latitude, item.Longitude])
+                    .bindPopup("Název: <b>" + item.Title + "</b><br />Typ: " + item.Type + "<br />Druh: " + item.Kind + "<br /> <a href='/Home/Comments/" + item.Id + "'>Zobrazit komentáře</a><br />Navštíveno: <input type='checkbox' name='visited-"+item.Id+"' " + (item.Visited ? 'checked' : '') + " />").addTo(map);
+                    
+                    marker.on('popupopen', function(event){
+                        var checkbox = event.popup.getElement().querySelector("input[name=visited-" + item.Id +"]");
+                        checkbox.addEventListener('change', function(){
+                            fetch('/Home/SetVisited', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json'
+                                },
+                                body: JSON.stringify({
+                                    locationId: locationId,
+                                    visited: this.checked
+                                })
+                            }).then(function(response){
+                                if(!response.ok){
+                                    throw new Error('Failed to save');
+                                }
+                            });
+                        });
+                    }); 
             });
 
             function onMapClick(position) {

@@ -8,5 +8,6 @@
         public string Kind { get; set; }
         public double Longitude { get; set; }
         public double Latitude { get; set; }
+        public bool Visited { get; set; }
     }
 }
