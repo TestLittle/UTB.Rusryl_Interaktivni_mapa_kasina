@@ -1,5 +1,7 @@
-﻿@using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities
+﻿@using UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction
+@using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities
 @model IList<Location>
+@inject ILocationKindAppService _locationKindAppService
 
 @{
     ViewData["Title"] = "Správa pinů uživatele";
@@ -17,7 +19,7 @@
                     <th scope="col">Název</th>
                     <th scope="col">Adresa</th>
                     <th scope="col">Zdroj obrázku</th>
-                    <td scope="col">@nameof(Location.LocationKindId)</td>
+                    <th scope="col">Druh lokace</th>
                     <th scope="col">Změna</th>
                     <th scope="col">Smazání</th>
                 </tr>
@@ -30,14 +32,15 @@
                         <td>@location.Name</td>
                         <td>@location.Address</td>
                         <td>@location.ImageSrc</td>
-                        <td scope="col">@location.LocationKindId</td>
-                    </tr>
+                        <td scope="col">@_locationKindAppService.SelectLocationKindName(@location.LocationKindId)</td>
+                    
                     <td><a class="btn btn-primary" asp-action="Edit" asp-route-id="@location.Id">Změnit</a></td>
                     <td>
                         <form asp-action="Delete" asp-route-id="@location.Id" method="post" onclick="return confirmDelete();">
                             <button type="submit" class="btn btn-danger">Smazat</button>
                         </form>
                     </td>
+                    </tr>
                 }
             </tbody>
         </table>

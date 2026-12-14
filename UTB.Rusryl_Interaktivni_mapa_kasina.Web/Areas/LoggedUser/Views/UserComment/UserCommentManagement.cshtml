@@ -1,5 +1,7 @@
+@using UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction
 @using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities
 @model IList<Comment>
+@inject ILocationAppService _locationAppService
 
 @{
     ViewData["Title"] = "Správa komentářů uživatele";
@@ -16,7 +18,7 @@
                 <tr>
                     <th scope="col">Komentář</th>
                     <th scope="col">Datum a čas vytvoření</th>
-                    <th scope="col">@nameof(Comment.LocationId)</th>
+                    <th scope="col">Lokace</th>
                     <th scope="col">Smazání</th>
                 </tr>
             </thead>
@@ -27,7 +29,7 @@
                     <tr>
                         <td>@comment.Content</td>
                         <td>@comment.DateAndTime</td>
-                        <td>@comment.LocationId</td>
+                        <td>@_locationAppService.SelectLocationName(@comment.LocationId)</td>
                         <td>
                             <form asp-action="Delete" method="post" onclick="return confirmDelete();">
                                 <button type="submit" class="btn btn-danger">Smazat</button>

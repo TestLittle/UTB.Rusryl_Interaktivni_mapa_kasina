@@ -38,6 +38,12 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Implementation
             return userVM;
         }
 
+        public async Task<string> GetUserName(int id)
+        {
+            var user = await _accountManager.GetUserName(id);
+            return user;
+        }
+
         public async Task<int?> GetUserCardId(string username)
         {
             return await _accountManager.GetUserCardId(username);

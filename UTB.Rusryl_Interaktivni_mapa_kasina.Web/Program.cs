@@ -51,6 +51,8 @@ builder.Services.AddScoped<ICardRepository, CardRepository>();
 builder.Services.AddScoped<IGameRepository, GameRepository>();
 builder.Services.AddScoped<ILocationKindRepository, LocationKindRepository>();
 builder.Services.AddScoped<IUserLocationRepository, UserLocationRepository>();
+builder.Services.AddScoped<ILocationTypeRepository, LocationTypeRepository>();
+builder.Services.AddScoped<ICardTypeRepository, CardTypeRepository>();
 
 builder.Services.AddScoped<ILocationAppService, LocationAppService>();
 builder.Services.AddScoped<ICommentAppService, CommentAppService>();
@@ -58,6 +60,8 @@ builder.Services.AddScoped<ICardAppService, CardAppService>();
 builder.Services.AddScoped<IGameAppService, GameAppService>();
 builder.Services.AddScoped<ILocationKindAppService, LocationKindAppService>();
 builder.Services.AddScoped<IUserLocationAppService, UserLocationAppService>();
+builder.Services.AddScoped<ILocationTypeAppService, LocationTypeAppService>();
+builder.Services.AddScoped<ICardTypeAppService, CardTypeAppService>();
 
 builder.Services.AddScoped<IAccountManager<int>, AccountIdentityManager>();
 

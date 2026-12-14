@@ -7,6 +7,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Interfaces.Manager
         IList<IUser<int>> SelectAll();
         Task<IUser<TKey>?> GetUserInfo(int id);
         Task<int?> GetUserCardId(string username);
+        Task<string> GetUserName(int id);
         Task<bool> AddCardToUser(string username, int cardId);
         Task<bool> DeleteCardFromUser(string username, int cardId);
         Task<string[]> Create(IUser<TKey> user, string password, params Roles[] roles);

@@ -1,5 +1,7 @@
+@using UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction
 @using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities
 @model Card
+@inject ICardTypeAppService _cardTypeAppService
 
 @{
     ViewData["Title"] = "Správa platební karty";
@@ -18,7 +20,7 @@
             <thead>
                 <tr>
                     <th scope="col">Číslo karty</th>
-                    <th scope="col">@nameof(Card.CardTypeId)</th>
+                    <th scope="col">Typ karty</th>
                     <th scope="col">Změna</th>
                     <th scope="col">Smazání</th>
                 </tr>
@@ -26,7 +28,7 @@
             <tbody>
                 <tr>
                     <td>@Model.CardNumber</td>
-                    <td scope="col">@Model.CardTypeId</td>
+                    <td scope="col">@_cardTypeAppService.SelectCardTypeName(@Model.CardTypeId)</td>
                     <td><a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id">Změnit</a></td>
                     <td>
                         <form asp-action="Delete" asp-route-id="@Model.Id" method="post" onclick="return confirmDelete();">

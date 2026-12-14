@@ -1,5 +1,8 @@
-﻿@using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities
+﻿@using UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction
+@using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities
 @model IList<Comment>
+@inject IAccountService _accountService
+@inject ILocationAppService _locationAppService
 
 @{
     ViewData["Title"] = "Komentáře";
@@ -13,8 +16,8 @@
                 <tr>
                     <th scope="col">Komentář</th>
                     <th scope="col">Datum a čas zveřejnění</th>
-                    <th scope="col">@nameof(Comment.LocationId)</th>
-                    <th scope="col">@nameof(Comment.UserId)</th>
+                    <th scope="col">Lokace</th>
+                    <th scope="col">Uživatel</th>
                 </tr>
             </thead>
             <tbody>
@@ -24,8 +27,8 @@
                     <tr>
                         <td>@comment.Content</td>
                         <td>@comment.DateAndTime</td>
-                        <td>@comment.LocationId</td>
-                        <td>@comment.UserId</td>
+                        <td>@_locationAppService.SelectLocationName(@comment.LocationId)</td>
+                        <td>@await _accountService.GetUserName(@comment.UserId)</td>
                     </tr>
                 }
             </tbody>

@@ -26,7 +26,13 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Managers
 
         public async Task<IUser<int>?> GetUserInfo(int id)
         {
-            return await userManager.FindByIdAsync(id.ToString());;
+            return await userManager.FindByIdAsync(id.ToString());
+        }
+
+        public async Task<string> GetUserName(int id)
+        {
+            User? user = await userManager.FindByIdAsync(id.ToString());
+            return user.UserName;
         }
 
         public async Task<int?> GetUserCardId(string username)

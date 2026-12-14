@@ -5,7 +5,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction
     public interface ICardAppService
     {
         IList<Card> SelectAll();
-        public Card? SelectById(int id);
+        Card? SelectById(int id);
         void Create(Card card);
         bool Edit(Card editedCard);
         bool Delete(int id);
