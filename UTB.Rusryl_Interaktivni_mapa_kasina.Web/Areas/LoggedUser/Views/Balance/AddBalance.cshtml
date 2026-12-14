@@ -9,12 +9,18 @@
 @if(id != null)
 {
     <form asp-action="AddBalance" method="post">
-        <label for="updateBalance">Amount:</label>
-        <input type="number" id="updateBalance" name="updateBalance" min="0" />
-        <button type="submit" class="btn btn-success">Add balance!</button>
+        <label for="updateBalance">Hodnota žetonů:</label>
+        <input type="number" id="updateBalance" name="updateBalance" min="100" required/>
+        <button type="submit" class="btn btn-success">Přidat žetony</button>
     </form>
 }
 else
 {
-    <p>You have no card attached to your account! Add a card in the Edit Account section.</p>
+    <p>Nemáte přidanou kartu ke svému účtu!</p>
+    <a class ="btn btn-primary" asp-area="LoggedUser" asp-controller="Card" asp-action="CardManagement">Přidat kartu</a>
+}
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
 }

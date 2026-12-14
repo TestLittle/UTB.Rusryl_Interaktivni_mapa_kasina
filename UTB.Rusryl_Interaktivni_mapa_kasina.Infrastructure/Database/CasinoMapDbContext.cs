@@ -16,7 +16,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Database
         public DbSet<Game> Games { get; set; }
         public DbSet<Card> Cards { get; set; }
         public DbSet<CardType> CardTypes { get; set; }
-        public DbSet<UserLocation> UserLocations {get; set; }
+        public DbSet<UserLocation> UserLocations { get; set; }
 
         public CasinoMapDbContext(DbContextOptions<CasinoMapDbContext> options) : base(options)
         {
@@ -48,6 +48,9 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Database
             CommentInit commentInit = new CommentInit();
             modelBuilder.Entity<Comment>().HasData(commentInit.GetComments());
 
+            UserLocationInit userLocationInit = new UserLocationInit();
+            modelBuilder.Entity<UserLocation>().HasData(userLocationInit.GetUserLocations());
+
             RoleInit roleInit = new RoleInit();
             modelBuilder.Entity<Role>().HasData(roleInit.GetRolesALU());
 
@@ -60,6 +63,12 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Database
             modelBuilder.Entity<IdentityUserRole<int>>().HasData(adminUserRoles);
 
             modelBuilder.Entity<Comment>().HasOne<User>(e => e.User as User);
+
+            modelBuilder.Entity<UserLocation>().HasOne<User>().WithMany().HasForeignKey("UserId").OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<UserLocation>().HasOne<Location>(userLocation => userLocation.Location).WithMany().HasForeignKey("LocationId").OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<UserLocation>().Ignore(nameof(UserLocation.User));
+            modelBuilder.Entity<UserLocation>().HasIndex("UserId", "LocationId").IsUnique();
+
         }
     }
 }

@@ -35,6 +35,22 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Managers
             return user.CardId;
         }
 
+        public async Task<bool> AddCardToUser(string username, int cardId)
+        {
+            User? user = await userManager.FindByNameAsync(username);
+            user.CardId = cardId;
+            var result = await userManager.UpdateAsync(user);
+            return result.Succeeded;
+        }
+
+        public async Task<bool> DeleteCardFromUser(string username, int cardId)
+        {
+            User? user = await userManager.FindByNameAsync(username);
+            user.CardId = null;
+            var result = await userManager.UpdateAsync(user);
+            return result.Succeeded;
+        }
+
         public async Task<string[]> Create(IUser<int> userIn, string password, params Roles[] roles)
         {
             User user = new User()

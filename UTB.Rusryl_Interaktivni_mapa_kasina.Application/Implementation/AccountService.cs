@@ -43,6 +43,16 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Implementation
             return await _accountManager.GetUserCardId(username);
         }
 
+        public async Task<bool> AddCardToUser(string username, int cardId)
+        {
+            return await _accountManager.AddCardToUser(username, cardId);
+        }
+
+        public async Task<bool> DeleteCardFromUser(string username, int cardId)
+        {
+            return await _accountManager.DeleteCardFromUser(username, cardId);
+        }
+
         public async Task<string[]> Registration(RegistrationViewModel vm, params Roles[] roles)
         {
             IUser<TKey> user = new UserRecord<TKey>

@@ -47,15 +47,18 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Controllers
             return View();
         }
 
-        public IActionResult Comments()
+        public IActionResult Comments(int? id)
         {
-            IList<Comment> comments = _commentAppService.SelectAll();
-            return View(comments);
-        }
-
-        public IActionResult Comments(int id)
-        {
-            IList<Comment> comments = _commentAppService.SelectAllByLocation(id);
+            IList<Comment> comments = new List<Comment>();
+            if (id == null)
+            {
+                comments = _commentAppService.SelectAll();
+            }
+            else
+            {
+                comments = _commentAppService.SelectAllByLocation(id.Value);
+            }
+             
             return View(comments);
         }
 

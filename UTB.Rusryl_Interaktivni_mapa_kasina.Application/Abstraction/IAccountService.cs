@@ -11,6 +11,8 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction
         Task<bool> Login(LoginViewModel vm);
         Task<EditAccountViewModel> GetUserInfo(int id);
         Task<int?> GetUserCardId(string username);
+        Task<bool> AddCardToUser(string username, int cardId);
+        Task<bool> DeleteCardFromUser(string username, int cardId);
         Task Logout();
         Task<bool> EditAccountInfo(string username, EditAccountViewModel vm);
         Task<double?> GetUserBalance(string username);

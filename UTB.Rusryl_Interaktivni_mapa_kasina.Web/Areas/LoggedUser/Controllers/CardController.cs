@@ -42,12 +42,17 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.LoggedUser.Controllers
 
         [ValidateAntiForgeryToken]
         [HttpPost]
-        public IActionResult Create(Card card)
+        public async Task<IActionResult> Create(Card card)
         {
             if (ModelState.IsValid)
             {
+                var username = User.Identity.Name;
                 _cardAppService.Create(card);
-                return RedirectToAction(nameof(CardController.CardManagement));
+                bool edited = await _accountService.AddCardToUser(username, card.Id);
+                if (edited)
+                {
+                    return RedirectToAction(nameof(CardController.CardManagement));
+                }
             }
             
             return View(card);
@@ -55,8 +60,14 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.LoggedUser.Controllers
 
         [ValidateAntiForgeryToken]
         [HttpPost]
-        public IActionResult Delete(int id)
+        public async Task<IActionResult> Delete(int id)
         {
+            var username = User.Identity.Name;
+            bool userCardDeleted = await _accountService.DeleteCardFromUser(username, id);
+            if (!userCardDeleted)
+            {
+                return NotFound();
+            }
             bool deleted = _cardAppService.Delete(id);
             if (deleted)
             {

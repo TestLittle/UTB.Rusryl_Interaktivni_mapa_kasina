@@ -17,7 +17,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
@@ -483,6 +483,70 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.UserLocation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("LocationId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("Visited")
+                        .HasColumnType("tinyint(1)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LocationId");
+
+                    b.HasIndex("UserId", "LocationId")
+                        .IsUnique();
+
+                    b.ToTable("UserLocations");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            LocationId = 1,
+                            UserId = 1,
+                            Visited = true
+                        },
+                        new
+                        {
+                            Id = 2,
+                            LocationId = 2,
+                            UserId = 1,
+                            Visited = false
+                        },
+                        new
+                        {
+                            Id = 3,
+                            LocationId = 3,
+                            UserId = 1,
+                            Visited = true
+                        },
+                        new
+                        {
+                            Id = 4,
+                            LocationId = 4,
+                            UserId = 1,
+                            Visited = true
+                        },
+                        new
+                        {
+                            Id = 5,
+                            LocationId = 5,
+                            UserId = 1,
+                            Visited = false
+                        });
+                });
+
             modelBuilder.Entity("UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Identity.Role", b =>
                 {
                     b.Property<int>("Id")
@@ -744,6 +808,23 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Migrations
                     b.Navigation("LocationKind");
 
                     b.Navigation("LocationType");
+                });
+
+            modelBuilder.Entity("UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.UserLocation", b =>
+                {
+                    b.HasOne("UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities.Location", "Location")
+                        .WithMany()
+                        .HasForeignKey("LocationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Identity.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Location");
                 });
 
             modelBuilder.Entity("UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Identity.User", b =>
