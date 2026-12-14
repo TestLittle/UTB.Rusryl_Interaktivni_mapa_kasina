@@ -62,6 +62,10 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Implementation
         public void SetVisited(int userId, int locationId, bool isVisited)
         {
             UserLocation userLocation = SelectByLocationAndUserId(userId, locationId);
+            if(userId == 0)
+            {
+                return;
+            }
             userLocation.Visited = isVisited;
             _userLocationRepository.Edit(userLocation);
         }
