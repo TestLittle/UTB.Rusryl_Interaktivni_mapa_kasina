@@ -2,16 +2,21 @@
 @inject IAccountService _accountService
 @{
     ViewData["Title"] = "Přidat žetony na účet";
-    int? id = await _accountService.GetUserCardId(User.Identity.Name);
+    int? id = await _accountService.GetUserCardId(User.Identity?.Name ?? string.Empty);
+    double? balance = await _accountService.GetUserBalance(User.Identity?.Name ?? string.Empty);
 }
 <h1>@ViewData["Title"]</h1>
 
 @if(id != null)
 {
-    <form asp-action="AddBalance" method="post">
-        <label for="updateBalance">Hodnota žetonů:</label>
-        <input type="number" id="updateBalance" name="updateBalance" min="100" required/>
-        <button type="submit" class="btn btn-success">Přidat žetony</button>
+    <p>Aktuální zůstatek: <strong>@(balance ?? 0)</strong> žetonů</p>
+    <form asp-action="AddBalance" method="post" class="card p-3" style="max-width: 420px">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <div class="mb-3">
+            <label for="updateBalance" class="form-label">Počet žetonů k doplnění:</label>
+            <input type="number" id="updateBalance" name="updateBalance" class="form-control" min="100" step="100" required />
+        </div>
+        <button type="submit" class="btn btn-success">Přidat žetony kartou</button>
     </form>
 }
 else

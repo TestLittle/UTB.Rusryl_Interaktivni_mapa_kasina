@@ -1,4 +1,4 @@
-﻿namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
+namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.ViewModels
 {
     public class CardDto
     {
@@ -26,9 +26,14 @@
         public string PlayerHandName { get; set; } = string.Empty;
         public string ResultMessage { get; set; } = string.Empty;
         public bool IsPlayerWinner { get; set; }
+        public bool IsTie { get; set; }
         public bool ShowdownComplete { get; set; }
         public bool IsFolded { get; set; }
-
+        public double Balance { get; set; }
+        public double BetAmount { get; set; } = 10;
+        public double BetPlaced { get; set; }
+        public double BetInCurrentRound { get; set; }
         public bool CanContinue => RevealedCommunityCardsCount < 5 && !IsFolded;
+        public bool CanBet => CanContinue && !ShowdownComplete;
     }
 }

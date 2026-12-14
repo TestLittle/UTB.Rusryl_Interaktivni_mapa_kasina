@@ -1,10 +1,10 @@
-﻿@model UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers.RouletteTableViewModel
+﻿@model UTB.Rusryl_Interaktivni_mapa_kasina.Application.ViewModels.RouletteTableViewModel
 @using System.Globalization
 
 @{
     ViewData["Title"] = "Ruleta";
     var resultIndex = Model.ResultNumber.HasValue
-        ? Array.IndexOf(UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers.RouletteTableViewModel.WheelNumbers, Model.ResultNumber.Value)
+        ? Array.IndexOf(UTB.Rusryl_Interaktivni_mapa_kasina.Application.ViewModels.RouletteTableViewModel.WheelNumbers, Model.ResultNumber.Value)
         : -1;
     var rotation = resultIndex < 0 ? 0 : 6 * 360.0 - resultIndex * (360.0 / 37);
     var shouldAnimate = ViewData["SpinAnimation"] is true;
@@ -157,11 +157,11 @@
             <div class="wheel-frame" aria-label="Kolo evropské rulety">
                 <div class="roulette-pointer" aria-hidden="true"></div>
                 <div id="roulette-wheel" class="roulette-wheel @(shouldAnimate ? "spinning" : string.Empty)" style="--rotation: @rotation.ToString("F4", CultureInfo.InvariantCulture)deg">
-                    @for (var i = 0; i < UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers.RouletteTableViewModel.WheelNumbers.Length; i++)
+                    @for (var i = 0; i < UTB.Rusryl_Interaktivni_mapa_kasina.Application.ViewModels.RouletteTableViewModel.WheelNumbers.Length; i++)
                     {
-                        var number = UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers.RouletteTableViewModel.WheelNumbers[i];
+                        var number = UTB.Rusryl_Interaktivni_mapa_kasina.Application.ViewModels.RouletteTableViewModel.WheelNumbers[i];
                         var angle = i * (360.0 / 37);
-                        var color = UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers.RouletteTableViewModel.GetNumberColor(number);
+                        var color = UTB.Rusryl_Interaktivni_mapa_kasina.Application.ViewModels.RouletteTableViewModel.GetNumberColor(number);
                         <span class="wheel-number roulette-@color" style="--angle: @angle.ToString("F4", CultureInfo.InvariantCulture)deg; --counter-angle: @((-angle).ToString("F4", CultureInfo.InvariantCulture))deg">@number</span>
                     }
                 </div>
@@ -242,7 +242,7 @@
         </form>
     }
     <form asp-area="Admin" asp-controller="Roulette" asp-action="NewGame" method="post">
-        <button type="submit" class="btn btn-outline-secondary">Resetovat hru (1000 žetonů)</button>
+        <button type="submit" class="btn btn-outline-secondary">Nová hra</button>
     </form>
 </div>
 

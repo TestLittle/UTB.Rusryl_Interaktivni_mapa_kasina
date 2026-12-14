@@ -1,4 +1,4 @@
-namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
+namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.ViewModels
 {
     public class RouletteBetDto
     {
@@ -8,9 +8,9 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
 
     public class RouletteTableViewModel
     {
-        public long Balance { get; set; } = 1000;
+        public long Balance { get; set; }
         public int BetAmount { get; set; } = 10;
-        public string SelectedBetType { get; set; } = "";
+        public string SelectedBetType { get; set; } = string.Empty;
         public int? SelectedNumber { get; set; }
         public List<RouletteBetDto> Bets { get; set; } = new();
         public long TotalBetAmount => Bets.Sum(bet => (long)bet.Amount);

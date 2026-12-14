@@ -1,4 +1,4 @@
-﻿@model UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers.PokerTableViewModel
+﻿@model UTB.Rusryl_Interaktivni_mapa_kasina.Application.ViewModels.PokerTableViewModel
 
 @{
     ViewData["Title"] = "Texas Hold'em";
@@ -191,6 +191,15 @@
 <h1 class="text-center">Texas Hold'em</h1>
 <p class="text-center text-muted">Hráč má dvě vlastní karty. Dealer postupně rozdává až pět společných karet na stůl.</p>
 <p class="text-center"><strong>Kolo: @Model.RoundName</strong></p>
+
+<div class="d-flex justify-content-center align-items-end gap-2 mb-3">
+    <form asp-area="Admin" asp-controller="Poker" asp-action="PlaceBet" method="post">
+        <label for="betAmount" class="form-label mb-1">Navýšit sázku (@(Model.RoundName == "Před flopem" ? "před flopem" : Model.RoundName))</label>
+        <input id="betAmount" name="betAmount" type="number" min="1" max="@Model.Balance" value="@Model.BetAmount" class="form-control" disabled="@(!Model.CanBet)" />
+        <button type="submit" class="btn btn-warning mt-2" disabled="@(!Model.CanBet)">@(Model.BetPlaced > 0 ? "Navýšit žetony" : "Vsadit žetony")</button>
+    </form>
+    <div class="pb-2">Zůstatek: <strong>@Model.Balance</strong> žetonů<br />Vsazeno: <strong>@Model.BetPlaced</strong></div>
+</div>
 
 <div class="poker-table @(Model.ShowdownComplete ? "showdown-complete" : string.Empty)">
     <div class="board-section">

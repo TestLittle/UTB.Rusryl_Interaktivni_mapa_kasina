@@ -2,6 +2,8 @@
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Cryptography;
 using System.Text.Json;
+using UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction;
+using UTB.Rusryl_Interaktivni_mapa_kasina.Application.ViewModels;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Enums;
 
 namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
@@ -11,8 +13,14 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
     public class Poker : Controller
     {
         private const string PokerGameSessionKey = "PokerGame";
+        private readonly IAccountService _accountService;
 
-        public IActionResult Index()
+        public Poker(IAccountService accountService)
+        {
+            _accountService = accountService;
+        }
+
+        public async Task<IActionResult> Index()
         {
             var game = LoadGame();
             if (game == null)
@@ -21,12 +29,14 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
                 SaveGame(game);
             }
 
+            game.Balance = (await _accountService.GetUserBalance(User.Identity?.Name ?? string.Empty)) ?? 0;
+            SaveGame(game);
             return View("PokerManager", game);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Continue()
+        public async Task<IActionResult> Continue()
         {
             var game = LoadGame() ?? CreateNewGame();
             if (game.RevealedCommunityCardsCount < 5)
@@ -56,6 +66,57 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
                 if (game.RevealedCommunityCardsCount == 5)
                 {
                     CompleteShowdown(game);
+
+                    if (game.BetPlaced > 0)
+                    {
+                        var payout = game.IsPlayerWinner
+                            ? game.BetPlaced * 2
+                            : game.IsTie
+                                ? game.BetPlaced
+                                : 0;
+                        await _accountService.UpdateUserBalance(User.Identity?.Name ?? string.Empty, payout);
+                        game.BetPlaced = 0;
+                        game.Balance = (await _accountService.GetUserBalance(User.Identity?.Name ?? string.Empty)) ?? 0;
+                    }
+                }
+            }
+
+            SaveGame(game);
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> PlaceBet(double betAmount)
+        {
+            var game = LoadGame() ?? CreateNewGame();
+            if (!game.CanBet)
+            {
+                game.ResultMessage = "V této fázi už nelze navyšovat sázku.";
+            }
+            else
+            {
+                var username = User.Identity?.Name ?? string.Empty;
+                var balance = (await _accountService.GetUserBalance(username)) ?? 0;
+                if (betAmount <= 0 || betAmount > balance)
+                {
+                    game.ResultMessage = $"Zadejte částku mezi 1 a {balance} žetony.";
+                }
+                else
+                {
+                    var updated = await _accountService.UpdateUserBalance(username, -betAmount);
+                    if (updated)
+                    {
+                        game.BetPlaced += betAmount;
+                        game.BetInCurrentRound = betAmount;
+                        game.BetAmount = betAmount;
+                        game.Balance = (await _accountService.GetUserBalance(username)) ?? 0;
+                        game.ResultMessage = $"V tomto kole jste navýšili sázku o {betAmount} žetonů. Celkem je vsazeno {game.BetPlaced}.";
+                    }
+                    else
+                    {
+                        game.ResultMessage = "Sázku se nepodařilo odečíst ze zůstatku.";
+                    }
                 }
             }
 
@@ -176,6 +237,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
             var winners = hands.Where(hand => hand.Score.CompareTo(bestScore) == 0).ToList();
             game.ShowdownComplete = true;
             game.PlayerHandName = hands[0].Score.Name;
+            game.IsTie = winners.Count > 1 && winners.Any(hand => hand.Opponent == null);
             game.IsPlayerWinner = winners.Any(hand => hand.Opponent == null);
 
             foreach (var hand in hands.Where(hand => hand.Opponent != null))

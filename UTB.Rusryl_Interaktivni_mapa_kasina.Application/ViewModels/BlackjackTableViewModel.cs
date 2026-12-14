@@ -1,4 +1,4 @@
-namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
+namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.ViewModels
 {
     public class BlackjackCardDto
     {
@@ -16,6 +16,9 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
         public bool IsGameOver { get; set; }
         public string StatusMessage { get; set; } = string.Empty;
         public string RoundResult { get; set; } = string.Empty;
+        public double Balance { get; set; }
+        public double BetAmount { get; set; } = 10;
+        public double BetPlaced { get; set; }
 
         public int PlayerScore => GetHandValue(PlayerCards);
         public int DealerScore => GetHandValue(DealerCards.Where(card => card.IsFaceUp));

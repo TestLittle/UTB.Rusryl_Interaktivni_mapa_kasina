@@ -2,6 +2,8 @@
 using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction;
+using UTB.Rusryl_Interaktivni_mapa_kasina.Application.ViewModels;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Enums;
 
 namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
@@ -11,17 +13,24 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
     public class Roulette : Controller
     {
         private const string RouletteSessionKey = "RouletteGame";
+        private readonly IAccountService _accountService;
 
-        public IActionResult Index()
+        public Roulette(IAccountService accountService)
+        {
+            _accountService = accountService;
+        }
+
+        public async Task<IActionResult> Index()
         {
             var game = LoadGame() ?? new RouletteTableViewModel();
+            game.Balance = (long)((await _accountService.GetUserBalance(User.Identity?.Name ?? string.Empty)) ?? 0);
             ViewData["SpinAnimation"] = TempData["RouletteSpin"] is true;
             return View("RouletteManager", game);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult PlaceBet(string? betType, int betAmount)
+        public async Task<IActionResult> PlaceBet(string? betType, int betAmount)
         {
             var game = LoadGame() ?? new RouletteTableViewModel();
             betType ??= string.Empty;
@@ -29,19 +38,30 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
             game.SelectedBetType = betType;
             game.SelectedNumber = TryParseNumberBet(betType, out var selectedNumber) ? selectedNumber : null;
 
+            var username = User.Identity?.Name ?? string.Empty;
+            var availableBalance = (await _accountService.GetUserBalance(username)) ?? 0;
+
             if (!IsValidBet(betType))
             {
                 game.Message = "Vyberte platnou pozici pro sázku.";
             }
-            else if (betAmount < 1 || betAmount > game.Balance)
+            else if (betAmount < 1 || betAmount > availableBalance)
             {
-                game.Message = $"Sázka musí být mezi 1 a {game.Balance} žetony.";
+                game.Message = $"Sázka musí být mezi 1 a {availableBalance} žetony.";
             }
             else
             {
-                game.Balance -= betAmount;
-                game.Bets.Add(new RouletteBetDto { BetType = betType, Amount = betAmount });
-                game.Message = $"Na pozici {GetBetName(betType)} jste vsadili {betAmount} žetonů. Můžete přidat další sázky nebo zatočit.";
+                var updated = await _accountService.UpdateUserBalance(username, -betAmount);
+                if (!updated)
+                {
+                    game.Message = "Sázku se nepodařilo odečíst ze společného zůstatku.";
+                }
+                else
+                {
+                    game.Balance = (long)((await _accountService.GetUserBalance(username)) ?? 0);
+                    game.Bets.Add(new RouletteBetDto { BetType = betType, Amount = betAmount });
+                    game.Message = $"Na pozici {GetBetName(betType)} jste vsadili {betAmount} žetonů. Můžete přidat další sázky nebo zatočit.";
+                }
             }
 
             SaveGame(game);
@@ -50,7 +70,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Spin()
+        public async Task<IActionResult> Spin()
         {
             var game = LoadGame() ?? new RouletteTableViewModel();
             if (game.Bets.Count == 0)
@@ -67,7 +87,8 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
                 .ToList();
             var payout = winningBets.Sum(bet => (long)bet.Amount * GetPayoutMultiplier(bet.BetType));
 
-            game.Balance += payout;
+            await _accountService.UpdateUserBalance(User.Identity?.Name ?? string.Empty, payout);
+            game.Balance = (long)((await _accountService.GetUserBalance(User.Identity?.Name ?? string.Empty)) ?? 0);
             game.ResultNumber = result;
             game.ResultColor = resultColor;
             game.IsWin = winningBets.Count > 0;
@@ -83,10 +104,11 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult ClearBets()
+        public async Task<IActionResult> ClearBets()
         {
             var game = LoadGame() ?? new RouletteTableViewModel();
-            game.Balance += game.TotalBetAmount;
+            await _accountService.UpdateUserBalance(User.Identity?.Name ?? string.Empty, game.TotalBetAmount);
+            game.Balance = (long)((await _accountService.GetUserBalance(User.Identity?.Name ?? string.Empty)) ?? 0);
             game.Bets.Clear();
             game.Message = "Sázky byly vráceny do zůstatku.";
             SaveGame(game);
@@ -155,8 +177,16 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult NewGame()
+        public async Task<IActionResult> NewGame()
         {
+            var game = LoadGame();
+            if (game?.Bets.Count > 0)
+            {
+                await _accountService.UpdateUserBalance(
+                    User.Identity?.Name ?? string.Empty,
+                    game.TotalBetAmount);
+            }
+
             HttpContext.Session.Remove(RouletteSessionKey);
             return RedirectToAction(nameof(Index));
         }

@@ -2,6 +2,8 @@
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Cryptography;
 using System.Text.Json;
+using UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction;
+using UTB.Rusryl_Interaktivni_mapa_kasina.Application.ViewModels;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Enums;
 
 namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
@@ -11,8 +13,14 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
     public class Blackjack : Controller
     {
         private const string BlackjackGameSessionKey = "BlackjackGame";
+        private readonly IAccountService _accountService;
 
-        public IActionResult Index()
+        public Blackjack(IAccountService accountService)
+        {
+            _accountService = accountService;
+        }
+
+        public async Task<IActionResult> Index()
         {
             var game = LoadGame();
             if (game == null)
@@ -21,12 +29,14 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
                 SaveGame(game);
             }
 
+            game.Balance = (await _accountService.GetUserBalance(User.Identity?.Name ?? string.Empty)) ?? 0;
+            SaveGame(game);
             return View("BlackjackManager", game);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Hit()
+        public async Task<IActionResult> Hit()
         {
             var game = LoadGame() ?? CreateNewGame();
             if (game.IsPlayerTurn && !game.IsGameOver && game.PlayerScore < 21 && game.RemainingCards.Count > 0)
@@ -42,6 +52,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
                     RevealDealerCards(game);
                     game.RoundResult = "Hráč překročil 21 a prohrál. Vyhrál dealer.";
                     game.StatusMessage = $"Byla rozdána karta {card.Value} {card.Suit}. Hráč má {game.PlayerScore} bodů.";
+                    game.BetPlaced = 0;
                 }
                 else
                 {
@@ -59,7 +70,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Stand()
+        public async Task<IActionResult> Stand()
         {
             var game = LoadGame() ?? CreateNewGame();
             if (game.IsPlayerTurn && !game.IsGameOver)
@@ -84,6 +95,47 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers
                             : "Dealer je blíže 21. Vyhrál dealer.";
                 game.IsGameOver = true;
                 game.StatusMessage = $"Hráč: {playerScore} bodů. Dealer: {dealerScore} bodů.";
+                if (game.BetPlaced > 0)
+                {
+                    var payout = dealerScore > 21 || playerScore > dealerScore
+                        ? game.BetPlaced * 2
+                        : playerScore == dealerScore
+                            ? game.BetPlaced
+                            : 0;
+                    await _accountService.UpdateUserBalance(User.Identity?.Name ?? string.Empty, payout);
+                    game.BetPlaced = 0;
+                    game.Balance = (await _accountService.GetUserBalance(User.Identity?.Name ?? string.Empty)) ?? 0;
+                }
+            }
+
+            SaveGame(game);
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> PlaceBet(double betAmount)
+        {
+            var game = LoadGame() ?? CreateNewGame();
+            if (game.BetPlaced > 0)
+            {
+                game.StatusMessage = "Sázka na tuto handu již byla vsazena.";
+            }
+            else
+            {
+                var balance = (await _accountService.GetUserBalance(User.Identity?.Name ?? string.Empty)) ?? 0;
+                if (betAmount <= 0 || betAmount > balance)
+                {
+                    game.StatusMessage = $"Zadejte částku mezi 1 a {balance} žetony.";
+                }
+                else
+                {
+                    await _accountService.UpdateUserBalance(User.Identity?.Name ?? string.Empty, -betAmount);
+                    game.BetPlaced = betAmount;
+                    game.BetAmount = betAmount;
+                    game.Balance = (await _accountService.GetUserBalance(User.Identity?.Name ?? string.Empty)) ?? 0;
+                    game.StatusMessage = $"Vsadili jste {betAmount} žetonů.";
+                }
             }
 
             SaveGame(game);

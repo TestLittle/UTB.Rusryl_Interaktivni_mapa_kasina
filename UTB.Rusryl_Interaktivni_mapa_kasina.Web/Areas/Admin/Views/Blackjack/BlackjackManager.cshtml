@@ -1,4 +1,4 @@
-﻿@model UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers.BlackjackTableViewModel
+﻿@model UTB.Rusryl_Interaktivni_mapa_kasina.Application.ViewModels.BlackjackTableViewModel
 
 @{
     ViewData["Title"] = "Blackjack";
@@ -113,6 +113,15 @@
 {
     <h2 class="text-center">@Model.RoundResult</h2>
 }
+
+<div class="d-flex justify-content-center align-items-end gap-2 mb-3">
+    <form asp-area="Admin" asp-controller="Blackjack" asp-action="PlaceBet" method="post">
+        <label for="betAmount" class="form-label mb-1">Sázka</label>
+        <input id="betAmount" name="betAmount" type="number" min="1" max="@Model.Balance" value="@Model.BetAmount" class="form-control" disabled="@(Model.BetPlaced > 0 || Model.IsGameOver)" />
+        <button type="submit" class="btn btn-warning mt-2" disabled="@(Model.BetPlaced > 0 || Model.IsGameOver)">Vsadit žetony</button>
+    </form>
+    <div class="pb-2">Zůstatek: <strong>@Model.Balance</strong> žetonů<br />Vsazeno: <strong>@Model.BetPlaced</strong></div>
+</div>
 
 <div class="d-flex justify-content-center gap-2 mb-4">
     @if (Model.IsPlayerTurn && !Model.IsGameOver)
