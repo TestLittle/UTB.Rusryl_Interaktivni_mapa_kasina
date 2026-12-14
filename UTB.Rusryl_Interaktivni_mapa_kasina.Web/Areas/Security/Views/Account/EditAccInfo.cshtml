@@ -1,14 +1,14 @@
 ﻿@using UTB.Rusryl_Interaktivni_mapa_kasina.Application.ViewModels
 @model EditAccountViewModel
 @{
-    ViewData["Title"] = "Edit Account Information";
+    ViewData["Title"] = "Změnit informace o účtu";
 }
 
 <h1>@ViewData["Title"]</h1>
 
 <form asp-action="EditInfo" method="post">
     <div class="mb-3">
-        <label class="form-label" asp-for="UserName"></label>
+        <label class="form-label" asp-for="UserName">Uživatelské jméno</label>
         <input class="form-control" asp-for="UserName">
         <span asp-validation-for="UserName" class="text-danger"></span>
     </div>
@@ -18,36 +18,36 @@
         <span asp-validation-for="Email" class="text-danger"></span>
     </div>
     <div class="mb-3">
-        <label class="form-label" asp-for="FirstName"></label>
+        <label class="form-label" asp-for="FirstName">Jméno</label>
         <input class="form-control" asp-for="FirstName">
         <span asp-validation-for="FirstName" class="text-danger"></span>
     </div>
     <div class="mb-3">
-        <label class="form-label" asp-for="LastName"></label>
+        <label class="form-label" asp-for="LastName">Příjmení</label>
         <input class="form-control" asp-for="LastName">
         <span asp-validation-for="LastName" class="text-danger"></span>
     </div>
     <div class="mb-3">
-        <label class="form-label" asp-for="Address"></label>
+        <label class="form-label" asp-for="Address">Adresa</label>
         <input class="form-control" asp-for="Address">
         <span asp-validation-for="Address" class="text-danger"></span>
     </div>
     <div class="mb-3">
-        <label class="form-label" asp-for="City"></label>
+        <label class="form-label" asp-for="City">Město</label>
         <input class="form-control" asp-for="City">
         <span asp-validation-for="City" class="text-danger"></span>
     </div>
     <div class="mb-3">
-        <label class="form-label" asp-for="ZipCode"></label>
+        <label class="form-label" asp-for="ZipCode">PSČ</label>
         <input class="form-control" asp-for="ZipCode">
         <span asp-validation-for="ZipCode" class="text-danger"></span>
     </div>
     <div class="mb-3">
-        <label class="form-label" asp-for="Country"></label>
+        <label class="form-label" asp-for="Country">Země</label>
         <input class="form-control" asp-for="Country">
         <span asp-validation-for="Country" class="text-danger"></span>
     </div>
-    <button type="submit" class="btn btn-primary">Edit</button>
+    <button type="submit" class="btn btn-primary">Změnit</button>
 </form>
 
 <div class="col-2">
@@ -57,8 +57,8 @@
 
 <form asp-action="DeleteAccount" method="post">
     <div class="col-1">
-        <label for="deleteAcc">Delete Account</label>
-        <button id="deleteAcc" type="submit" class="btn btn-danger mb-2" onclick="return confirmAccountDelete();">Delete</button>
+        <label for="deleteAcc">Smazání účtu</label>
+        <button id="deleteAcc" type="submit" class="btn btn-danger mb-2" onclick="return confirmAccountDelete();">Smazat</button>
     </div>
 </form>
 

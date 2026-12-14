@@ -2,11 +2,11 @@
 @model IList<Location>
 
 @{
-    ViewData["Title"] = "User pin management";
+    ViewData["Title"] = "Správa pinů uživatele";
 }
 <h1>@ViewData["Title"]</h1>
 
-<a class="btn btn-primary" asp-action="Create">Add Pin</a>
+<a class="btn btn-primary" asp-action="Create">Přidat pin</a>
 
 @{
     if(Model != null && Model.Count > 0)
@@ -14,12 +14,12 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th scope="col">@nameof(Location.Name)</th>
-                    <th scope="col">@nameof(Location.Address)</th>
-                    <th scope="col">@nameof(Location.ImageSrc)</th>
+                    <th scope="col">Název</th>
+                    <th scope="col">Adresa</th>
+                    <th scope="col">Zdroj obrázku</th>
                     <td scope="col">@nameof(Location.LocationKindId)</td>
-                    <th scope="col">Edit</th>
-                    <th scope="col">Delete</th>
+                    <th scope="col">Změna</th>
+                    <th scope="col">Smazání</th>
                 </tr>
             </thead>
             <tbody>
@@ -32,10 +32,10 @@
                         <td>@location.ImageSrc</td>
                         <td scope="col">@location.LocationKindId</td>
                     </tr>
-                    <td><a class="btn btn-primary" asp-action="Edit" asp-route-id="@location.Id">Edit</a></td>
+                    <td><a class="btn btn-primary" asp-action="Edit" asp-route-id="@location.Id">Změnit</a></td>
                     <td>
                         <form asp-action="Delete" asp-route-id="@location.Id" method="post" onclick="return confirmDelete();">
-                            <button type="submit" class="btn btn-danger">Delete</button>
+                            <button type="submit" class="btn btn-danger">Smazat</button>
                         </form>
                     </td>
                 }
@@ -44,11 +44,11 @@
     }
     else
     {
-        <p>There are no locations!</p>
+        <p>Nepřidali jste žádné lokace!</p>
     }
 
     @section Scripts
     {
-        <script src="~/wwwroot/js/dialogs.js"></script>
+        <script src="~/js/dialogs.js"></script>
     }
 }

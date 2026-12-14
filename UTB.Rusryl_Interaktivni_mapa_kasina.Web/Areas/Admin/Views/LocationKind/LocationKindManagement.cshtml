@@ -2,11 +2,11 @@
 @model IList<LocationKind>
 
 @{
-    ViewData["Title"] = "Location kind management";
+    ViewData["Title"] = "Správa druhů lokací";
 }
 <h1>@ViewData["Title"]</h1>
 
-<a class ="btn btn-primary" asp-action="Create">Add Kind</a>
+<a class ="btn btn-primary" asp-action="Create">Přidat druh</a>
 
 @{
     if(Model != null && Model.Count > 0)
@@ -14,9 +14,9 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th scope="col">@nameof(LocationKind.Id)</th>
-                    <th scope="col">@nameof(LocationKind.LocationKindName)</th>
-                    <th scope="col">Delete</th>
+                    <th scope="col">ID druhu</th>
+                    <th scope="col">Druh lokace</th>
+                    <th scope="col">Smazání</th>
                 </tr>
             </thead>
             <tbody>
@@ -28,7 +28,7 @@
                         <td>@locationKind.LocationKindName</td>
                         <td>
                             <form asp-action="Delete" asp-route-id="@locationKind.Id" method="post" onclick="return confirmDelete();">
-                                <button type="submit" class="btn btn-danger">Delete</button>
+                                <button type="submit" class="btn btn-danger">Smazat</button>
                             </form>
                         </td>
                     </tr>
@@ -38,11 +38,11 @@
     }
     else
     {
-        <p>There are no locations kinds!</p>
+        <p>Nebyly přidány žádné druhy lokací!</p>
     }
 
     @section Scripts
     {
-        <script src="~/wwwroot/js/dialogs.js"></script>
+        <script src="~/js/dialogs.js"></script>
     }
 }

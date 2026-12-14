@@ -2,22 +2,22 @@
 @model Comment
 
 @{
-    ViewData["Title"] = "Create New Comment";
+    ViewData["Title"] = "Přidat nový komentář";
 }
 <h1>@ViewData["Title"]</h1>
 
 <form asp-action="Create" method="post">
     <div asp-validation-summary="All" class="text-danger"></div>
     <div class="mb-3">
-        <label class="form-label" asp-for="Content"></label>
+        <label class="form-label" asp-for="Content">Komentář</label>
         <input class="form-control" asp-for="Content">
     </div>
     <div class="mb-3">
-        <label class="form-label" asp-for="LocationId"></label>
+        <label class="form-label" asp-for="LocationId">ID lokace</label>
         <input class="form-control" asp-for="LocationId" min="1">
     </div>
-    <button type="submit" class="btn btn-success">Submit</button>
-    <a asp-action="CommentManagement" class="btn btn-danger">Cancel</a>
+    <button type="submit" class="btn btn-success">Přidat</button>
+    <a asp-action="CommentManagement" class="btn btn-danger">Zrušit</a>
 </form>
 
 @section Scripts

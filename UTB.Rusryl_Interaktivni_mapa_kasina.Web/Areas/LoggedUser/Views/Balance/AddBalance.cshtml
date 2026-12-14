@@ -1,7 +1,7 @@
 ﻿@using UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction
 @inject IAccountService _accountService
 @{
-    ViewData["Title"] = "Add Balance to account";
+    ViewData["Title"] = "Přidat žetony na účet";
     int? id = await _accountService.GetUserCardId(User.Identity.Name);
 }
 <h1>@ViewData["Title"]</h1>

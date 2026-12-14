@@ -2,19 +2,19 @@
 @model LocationKind
 
 @{
-    ViewData["Title"] = "Create New Location";
+    ViewData["Title"] = "Vytvořit nový druh lokace";
 }
 <h1>@ViewData["Title"]</h1>
 
 <form asp-action="Create" method="post">
     <div asp-validation-summary="All" class="text-danger"></div>
     <div class="mb-3">
-        <label class="form-label" asp-for="LocationKindName"></label>
+        <label class="form-label" asp-for="LocationKindName">Název</label>
         <input class="form-control" asp-for="LocationKindName">
     </div>
     
-    <button type="submit" class="btn btn-success">Submit</button>
-    <a asp-action="LocationKindManagement" class="btn btn-danger">Cancel</a>
+    <button type="submit" class="btn btn-success">Přidat</button>
+    <a asp-action="LocationKindManagement" class="btn btn-danger">Zrušit</a>
 </form>
 
 @section Scripts

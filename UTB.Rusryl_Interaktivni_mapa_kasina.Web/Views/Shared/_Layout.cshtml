@@ -47,6 +47,9 @@
                                 <li class="nav-item">
                                     <a class="nav-link text-dark" asp-area="Admin" asp-controller="Game" asp-action="GameManagement">Správa her</a>
                                 </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="Admin" asp-controller="User" asp-action="UserManagement">Správa uživatelů</a>
+                                </li>
                             }
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Comments">Komentáře</a>
@@ -79,13 +82,13 @@
                                         <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Přihlášen jako @User.Identity.Name</a>
                                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                                             <li>
-                                                <a class="dropdown-item text-dark" asp-area="LoggedUser" asp-controller="Balance" asp-action="AddBalance">Add Balance</a>
+                                                <a class="dropdown-item text-dark" asp-area="LoggedUser" asp-controller="Balance" asp-action="AddBalance">Přidat žetony</a>
                                             </li>
                                             <li>
-                                                <a class="dropdown-item text-dark" asp-area="Security" asp-controller="Account" asp-action="EditAccInfo">Edit Account</a>
+                                                <a class="dropdown-item text-dark" asp-area="Security" asp-controller="Account" asp-action="EditAccInfo">Změnit informace</a>
                                             </li>
                                             <li>
-                                                <a class="dropdown-item text-dark" asp-area="Security" asp-controller="Account" asp-action="Logout">Log Out</a>
+                                                <a class="dropdown-item text-dark" asp-area="Security" asp-controller="Account" asp-action="Logout">Odhlásit se</a>
                                             </li>
                                         </ul>
                                     </li>
@@ -104,7 +107,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - UTB.Rusryl_Interaktivni_mapa_kasina.Web - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            &copy; 2026 - UTB.Rusryl_Interaktivni_mapa_kasina.Web - <a asp-area="" asp-controller="Home" asp-action="Privacy">Soukromí</a>
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

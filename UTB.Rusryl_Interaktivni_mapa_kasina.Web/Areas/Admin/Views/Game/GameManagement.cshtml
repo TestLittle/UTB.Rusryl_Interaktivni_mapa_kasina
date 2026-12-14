@@ -2,11 +2,11 @@
 @model IList<Game>
 
 @{
-    ViewData["Title"] = "Game management";
+    ViewData["Title"] = "Správa her";
 }
 <h1>@ViewData["Title"]</h1>
 
-<a class ="btn btn-primary" asp-action="Create">Add Game</a>
+<a class ="btn btn-primary" asp-action="Create">Přidat hru</a>
 
 @{
     if(Model != null && Model.Count > 0)
@@ -14,9 +14,9 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th scope="col">@nameof(Game.Id)</th>
-                    <th scope="col">@nameof(Game.GameName)</th>
-                    <th scope="col">Delete</th>
+                    <th scope="col">ID</th>
+                    <th scope="col">Název hry</th>
+                    <th scope="col">Smazání</th>
                 </tr>
             </thead>
             <tbody>
@@ -28,7 +28,7 @@
                         <td>@game.GameName</td>
                         <td>
                             <form asp-action="Delete" asp-route-id="@game.Id" method="post" onclick="return confirmDelete();">
-                                <button type="submit" class="btn btn-danger">Delete</button>
+                                <button type="submit" class="btn btn-danger">Smazat</button>
                             </form>
                         </td>
                     </tr>
@@ -38,11 +38,11 @@
     }
     else
     {
-        <p>There are no games!</p>
+        <p>Nejsou přidány žádné hry</p>
     }
 
     @section Scripts
     {
-        <script src="~/wwwroot/js/dialogs.js"></script>
+        <script src="~/js/dialogs.js"></script>
     }
 }

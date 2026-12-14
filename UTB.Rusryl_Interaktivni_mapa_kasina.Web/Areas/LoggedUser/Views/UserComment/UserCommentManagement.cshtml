@@ -2,11 +2,11 @@
 @model IList<Comment>
 
 @{
-    ViewData["Title"] = "Comment management";
+    ViewData["Title"] = "Správa komentářů uživatele";
 }
 <h1>@ViewData["Title"]</h1>
 
-<a class ="btn btn-primary" asp-action="Create">Add Comment</a>
+<a class ="btn btn-primary" asp-action="Create">Přidat komentář</a>
 
 @{
     if(Model != null && Model.Count > 0)
@@ -14,10 +14,10 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th scope="col">@nameof(Comment.Content)</th>
-                    <th scope="col">@nameof(Comment.DateAndTime)</th>
+                    <th scope="col">Komentář</th>
+                    <th scope="col">Datum a čas vytvoření</th>
                     <th scope="col">@nameof(Comment.LocationId)</th>
-                    <th scope="col">Delete</th>
+                    <th scope="col">Smazání</th>
                 </tr>
             </thead>
             <tbody>
@@ -30,7 +30,7 @@
                         <td>@comment.LocationId</td>
                         <td>
                             <form asp-action="Delete" method="post" onclick="return confirmDelete();">
-                                <button type="submit" class="btn btn-danger">Delete</button>
+                                <button type="submit" class="btn btn-danger">Smazat</button>
                             </form>
                         </td>
                     </tr>
@@ -40,11 +40,11 @@
     }
     else
     {
-        <p>There are no comments!</p>
+        <p>Nepřidali jste žádné komentáře!</p>
     }
 
     @section Scripts
     {
-        <script src="~/wwwroot/js/dialogs.js"></script>
+        <script src="~/js/dialogs.js"></script>
     }
 }

@@ -2,7 +2,7 @@
 @model IList<IUser<int>>
 
 @{
-    ViewData["Title"] = "User management";
+    ViewData["Title"] = "Správa uživatelů";
 }
 <h1>@ViewData["Title"]</h1>
 
@@ -12,18 +12,18 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th scope="col">@nameof(IUser<int>.Id)</th>
-                    <th scope="col">@nameof(IUser<int>.UserName)</th>
-                    <th scope="col">@nameof(IUser<int>.Email)</th>
-                    <th scope="col">@nameof(IUser<int>.FirstName)</th>
-                    <th scope="col">@nameof(IUser<int>.LastName)</th>
-                    <th scope="col">@nameof(IUser<int>.Address)</th>
-                    <th scope="col">@nameof(IUser<int>.City)</th>
-                    <th scope="col">@nameof(IUser<int>.ZipCode)</th>
-                    <th scope="col">@nameof(IUser<int>.Country)</th>
-                    <th scope="col">@nameof(IUser<int>.Balance)</th>
-                    <th scope="col">Edit</th>
-                    <th scope="col">Delete</th>
+                    <th scope="col">ID</th>
+                    <th scope="col">Uživatelské jméno</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Jméno</th>
+                    <th scope="col">Přijmení</th>
+                    <th scope="col">Adresa</th>
+                    <th scope="col">Město</th>
+                    <th scope="col">PSČ</th>
+                    <th scope="col">Země</th>
+                    <th scope="col">Žetony</th>
+                    <th scope="col">Změna</th>
+                    <th scope="col">Smazání</th>
                 </tr>
             </thead>
             <tbody>
@@ -41,10 +41,10 @@
                         <td>@user.ZipCode</td>
                         <td>@user.Country</td>
                         <td>@user.Balance</td>
-                        <td><a class="btn btn-primary" asp-action="EditInfo" asp-route-id="@user.Id">Edit</a></td>
+                        <td><a class="btn btn-primary" asp-action="EditInfo" asp-route-id="@user.Id">Změnit</a></td>
                         <td>
                             <form asp-action="Delete" asp-route-id="@user.Id" method="post" onclick="return confirmDelete();">
-                                <button type="submit" class="btn btn-danger">Delete</button>
+                                <button type="submit" class="btn btn-danger">Smazat</button>
                             </form>
                         </td>
                     </tr>
@@ -54,11 +54,11 @@
     }
     else
     {
-        <p>There are no users!</p>
+        <p>Nejsou přidáni žádní uživatelé!</p>
     }
 
     @section Scripts
     {
-        <script src="~/wwwroot/js/dialogs.js"></script>
+        <script src="~/js/dialogs.js"></script>
     }
 }

@@ -2,19 +2,19 @@
 @model Game
 
 @{
-    ViewData["Title"] = "Create New Game";
+    ViewData["Title"] = "Přidat novou hru";
 }
 <h1>@ViewData["Title"]</h1>
 
 <form asp-action="Create" method="post">
     <div asp-validation-summary="All" class="text-danger"></div>
     <div class="mb-3">
-        <label class="form-label" asp-for="GameName"></label>
+        <label class="form-label" asp-for="GameName">Název hry</label>
         <input class="form-control" asp-for="GameName">
     </div>
 
-    <button type="submit" class="btn btn-success">Submit</button>
-    <a asp-action="GameManagement" class="btn btn-danger">Cancel</a>
+    <button type="submit" class="btn btn-success">Přidat</button>
+    <a asp-action="GameManagement" class="btn btn-danger">Zrušit</a>
 </form>
 
 @section Scripts

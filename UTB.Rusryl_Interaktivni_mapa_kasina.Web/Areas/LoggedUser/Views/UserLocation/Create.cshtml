@@ -2,45 +2,45 @@
 @model Location
 
 @{
-    ViewData["Title"] = "Create New Location";
+    ViewData["Title"] = "Přidat novou lokaci";
 }
 <h1>@ViewData["Title"]</h1>
 
 <form asp-action="Create" method="post">
     <div asp-validation-summary="All" class="text-danger"></div>
     <div class="mb-3">
-        <label class="form-label" asp-for="Name"></label>
+        <label class="form-label" asp-for="Name">Název</label>
         <input class="form-control" asp-for="Name">
         <span asp-validation-for="Name" class="text-danger"></span>
     </div>
     <div class="mb-3">
-        <label class="form-label" asp-for="Address"></label>
+        <label class="form-label" asp-for="Address">Adresa</label>
         <input class="form-control" asp-for="Address">
         <span asp-validation-for="Address" class="text-danger"></span>
     </div>
     <div class="mb-3">
-        <label class="form-label" asp-for="ImageSrc"></label>
+        <label class="form-label" asp-for="ImageSrc">Zdroj obrázku</label>
         <input class="form-control" asp-for="ImageSrc">
         <span asp-validation-for="ImageSrc" class="text-danger"></span>
     </div>
     <div class="mb-3">
-        <label class="form-label" asp-for="Latitude"></label>
+        <label class="form-label" asp-for="Latitude">Zeměpisná šířka</label>
         <input type="number" class="form-control" asp-for="Latitude">
         <span asp-validation-for="Latitude" class="text-danger"></span>
     </div>
     <div class="mb-3">
-        <label class="form-label" asp-for="Longitude"></label>
+        <label class="form-label" asp-for="Longitude">Zeměpisná délka</label>
         <input type="number" class="form-control" asp-for="Longitude">
         <span asp-validation-for="Longitude" class="text-danger"></span>
     </div>
     <div class="mb-3">
-        <label class="form-label" asp-for="LocationKindId"></label>
+        <label class="form-label" asp-for="LocationKindId">Druh lokace</label>
         <input class="form-control" asp-for="LocationKindId" min="1">
         <span asp-validation-for="LocationKindId" class="text-danger"></span>
         <p>1 - obchod <br /> 2 - monument <br /> 3 - kasino <br /> 4 - knihovna <br /> 5 - hotel</p>
     </div>
-    <button type="submit" class="btn btn-success">Submit</button>
-    <a asp-action="UserLocationManagement" class="btn btn-danger">Cancel</a>
+    <button type="submit" class="btn btn-success">Přidat</button>
+    <a asp-action="UserLocationManagement" class="btn btn-danger">Zrušit</a>
 </form>
 
 @section Scripts
