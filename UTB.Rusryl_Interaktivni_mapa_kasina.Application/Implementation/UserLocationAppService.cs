@@ -34,8 +34,16 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Implementation
             return userLocations[0];
         }
 
+        public IList<UserLocation> SelectByCreatorId(int creatorId)
+        {
+            IList<UserLocation> userLocations = _userLocationRepository.GetAll(userLocation => userLocation.CreatorId == creatorId).ToList();
+            return userLocations;
+        }
+
         public void Create(UserLocation userLocation)
         {
+            var userId = userLocation.UserId;
+            userLocation.CreatorId = userId;
             _userLocationRepository.Add(userLocation);
         }
 
@@ -48,12 +56,14 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Application.Implementation
             UserLocation userLocation = SelectByLocationAndUserId(userId, locationId);
             if(userLocation == null)
             {
-                userLocation = new UserLocation
+                userLocation = SelectByLocationId(locationId);
+                UserLocation newUserLocation = new UserLocation
                 {
                     LocationId = locationId,
-                    UserId = userId
+                    UserId = userId,
+                    CreatorId = userLocation.CreatorId
                 };
-                Create(userLocation);
+                _userLocationRepository.Add(newUserLocation);
                 return false;
             }
             return userLocation.Visited;

@@ -4,6 +4,7 @@ using System.Security.Claims;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Enums;
+using UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers;
 
 namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.LoggedUser.Controllers
 {
@@ -43,6 +44,22 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.LoggedUser.Controllers
             comment.UserId = userId;
             _commentAppService.Create(comment);
             return RedirectToAction(nameof(UserCommentController.UserCommentManagement));
+        }
+
+        [ValidateAntiForgeryToken]
+        [HttpPost]
+        public IActionResult Delete(int id)
+        {
+            bool deleted = _commentAppService.Delete(id);
+
+            if (deleted)
+            {
+                return RedirectToAction(nameof(UserCommentController.UserCommentManagement));
+            }
+            else
+            {
+                return NotFound();
+            }
         }
     }
 }

@@ -64,8 +64,8 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Database
 
             modelBuilder.Entity<Comment>().HasOne<User>(e => e.User as User);
 
-            modelBuilder.Entity<UserLocation>().HasOne<User>().WithMany().HasForeignKey("UserId").OnDelete(DeleteBehavior.Cascade);
-            modelBuilder.Entity<UserLocation>().HasOne<Location>(userLocation => userLocation.Location).WithMany().HasForeignKey("LocationId").OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<UserLocation>().HasOne<User>().WithMany().HasForeignKey("UserId");
+            modelBuilder.Entity<UserLocation>().HasOne<Location>(userLocation => userLocation.Location).WithMany().HasForeignKey("LocationId");
             modelBuilder.Entity<UserLocation>().Ignore(nameof(UserLocation.User));
             modelBuilder.Entity<UserLocation>().HasIndex("UserId", "LocationId").IsUnique();
 

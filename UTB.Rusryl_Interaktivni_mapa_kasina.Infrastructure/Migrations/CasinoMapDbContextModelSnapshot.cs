@@ -491,6 +491,9 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("CreatorId")
+                        .HasColumnType("int");
+
                     b.Property<int>("LocationId")
                         .HasColumnType("int");
 
@@ -513,6 +516,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
+                            CreatorId = 1,
                             LocationId = 1,
                             UserId = 1,
                             Visited = true
@@ -520,6 +524,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Migrations
                         new
                         {
                             Id = 2,
+                            CreatorId = 1,
                             LocationId = 2,
                             UserId = 1,
                             Visited = false
@@ -527,6 +532,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Migrations
                         new
                         {
                             Id = 3,
+                            CreatorId = 1,
                             LocationId = 3,
                             UserId = 1,
                             Visited = true
@@ -534,6 +540,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Migrations
                         new
                         {
                             Id = 4,
+                            CreatorId = 1,
                             LocationId = 4,
                             UserId = 1,
                             Visited = true
@@ -541,6 +548,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Migrations
                         new
                         {
                             Id = 5,
+                            CreatorId = 1,
                             LocationId = 5,
                             UserId = 1,
                             Visited = false

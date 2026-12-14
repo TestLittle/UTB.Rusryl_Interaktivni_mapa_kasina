@@ -13,7 +13,8 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Database.Seeding
                 Id = 1,
                 UserId = 1,
                 LocationId = 1,
-                Visited = true
+                Visited = true,
+                CreatorId = 1
             });
 
             userLocations.Add(new UserLocation()
@@ -21,7 +22,8 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Database.Seeding
                 Id = 2,
                 UserId = 1,
                 LocationId = 2,
-                Visited = false
+                Visited = false,
+                CreatorId = 1
             });
 
             userLocations.Add(new UserLocation()
@@ -29,7 +31,8 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Database.Seeding
                 Id = 3,
                 UserId = 1,
                 LocationId = 3,
-                Visited = true
+                Visited = true,
+                CreatorId = 1
             });
 
             userLocations.Add(new UserLocation()
@@ -37,7 +40,8 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Database.Seeding
                 Id = 4,
                 UserId = 1,
                 LocationId = 4,
-                Visited = true
+                Visited = true,
+                CreatorId = 1
             });
 
             userLocations.Add(new UserLocation()
@@ -45,7 +49,8 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Infrastructure.Database.Seeding
                 Id = 5,
                 UserId = 1,
                 LocationId = 5,
-                Visited = false
+                Visited = false,
+                CreatorId = 1
             });
 
             return userLocations;

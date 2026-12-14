@@ -4,6 +4,7 @@ using System.Security.Claims;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Application.Abstraction;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Entities;
 using UTB.Rusryl_Interaktivni_mapa_kasina.Domain.Enums;
+using UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.Admin.Controllers;
 
 namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.LoggedUser.Controllers
 {
@@ -24,7 +25,7 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.LoggedUser.Controllers
             string? userIdString = User.FindFirstValue(ClaimTypes.NameIdentifier);
             int.TryParse(userIdString, out int userId);
 
-            IList<UserLocation> userLocations = _userLocationAppService.SelectByUserId(userId);
+            IList<UserLocation> userLocations = _userLocationAppService.SelectByCreatorId(userId);
             IList<Location> locations = new List<Location>();
             foreach(UserLocation userLocation in userLocations)
             {
@@ -83,6 +84,22 @@ namespace UTB.Rusryl_Interaktivni_mapa_kasina.Web.Areas.LoggedUser.Controllers
                 _locationAppService.Edit(location);
             }
             return RedirectToAction(nameof(UserLocationController.UserLocationManagement));
+        }
+
+        [ValidateAntiForgeryToken]
+        [HttpPost]
+        public IActionResult Delete(int id)
+        {
+            bool deleted = _locationAppService.Delete(id);
+
+            if (deleted)
+            {
+                return RedirectToAction(nameof(UserLocationController.UserLocationManagement));
+            }
+            else
+            {
+                return NotFound();
+            }
         }
     }
 }

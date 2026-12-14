@@ -31,7 +31,7 @@
                         <td>@comment.DateAndTime</td>
                         <td>@_locationAppService.SelectLocationName(@comment.LocationId)</td>
                         <td>
-                            <form asp-action="Delete" method="post" onclick="return confirmDelete();">
+                            <form asp-action="Delete" asp-route-id="@comment.Id" method="post" onclick="return confirmDelete();">
                                 <button type="submit" class="btn btn-danger">Smazat</button>
                             </form>
                         </td>
